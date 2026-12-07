@@ -6,6 +6,8 @@
 <link rel="alternate" type="application/rss+xml" title="TECHCRIT Feed" href="https://sruthi1910.github.io/TECHCRIT/feed.xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TECHCRIT — Cybersecurity Intelligence</title>
+<meta name="description" content="TECHCRIT is a cybersecurity blog by Sruthi Sivaraman: hands-on breach breakdowns, threat hunting, packet captures and detection engineering.">
+<link rel="canonical" href="https://sruthi1910.github.io/TECHCRIT/">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Bebas+Neue&family=Lora:ital,wght@1,400&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -290,6 +292,35 @@ body::after {
 @media (max-width: 750px) {
   .terminal-section > div[style*="grid"] { grid-template-columns: 1fr !important; }
 }
+/* coverage areas */
+.cat-grid { grid-template-columns: repeat(3,1fr); }
+button.cat-cell { border: none; text-align: left; font: inherit; color: inherit; width: 100%; }
+.cat-cell.active { background: var(--deep); }
+.cat-cell.active::before { transform: scaleX(1); }
+.cat-count b { color: var(--red); font-size: 18px; font-family: 'Bebas Neue', sans-serif; letter-spacing: .04em; margin-right: 4px; }
+.cat-posts { border: 1px solid var(--border); border-top: none; background: var(--panel); padding: 22px 24px; min-height: 64px; }
+.cat-hint { font-size: 11px; letter-spacing: .15em; color: var(--muted); text-transform: uppercase; }
+.cat-posts a { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--border); color: var(--bright); text-decoration: none; font-size: 13px; transition: color .2s, padding .2s; }
+.cat-posts a:last-child { border-bottom: none; }
+.cat-posts a:hover { color: var(--red); padding-left: 6px; }
+.cat-posts a span { color: var(--muted); font-size: 11px; white-space: nowrap; }
+/* interactive terminal */
+.term-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--border); background: #0a0a15; }
+.chip-label { font-size: 10px; color: var(--muted); letter-spacing: .15em; margin-right: 4px; }
+.term-chips button { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--green); background: transparent; border: 1px solid rgba(0,255,136,.25); padding: 3px 10px; cursor: pointer; transition: background .2s, color .2s; }
+.term-chips button:hover { background: var(--green); color: #000; }
+.term-live { height: 430px; overflow-y: auto; cursor: text; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.term-input-line { align-items: center; }
+#term-in { flex: 1; background: transparent; border: none; outline: none; color: var(--bright); font: inherit; caret-color: var(--green); min-width: 0; }
+#term-in::placeholder { color: var(--muted); opacity: .5; }
+.t-kw { color: var(--amber); }
+.term-live a { color: var(--green); }
+.t-out.wrap { white-space: pre-wrap; }
+.nl-btn { text-decoration: none; text-align: center; display: block; }
+.nl-alt { background: transparent; border: 1px solid var(--border); color: var(--bright); }
+.nl-alt:hover { border-color: var(--red); background: transparent; }
+@media (max-width: 900px) { .cat-grid { grid-template-columns: 1fr 1fr; } }
+
 </style>
 </head>
 <body>
@@ -330,11 +361,13 @@ body::after {
     <div class="hero-actions">
       <a href="Supplychain.html" class="btn-primary">▸ &nbsp; Read Latest Report</a>
       <a href="#articles" class="btn-secondary">Browse All Posts</a>
+      <a href="#meet" class="btn-secondary">&gt;_ Meet the author</a>
     </div>
     <div class="hero-stats">
-      <div><span class="hstat-num">2</span><span class="hstat-label">Published reports</span></div>
+      <div><span class="hstat-num">8</span><span class="hstat-label">Posts published</span></div>
       <div><span class="hstat-num">9</span><span class="hstat-label">IOCs documented</span></div>
       <div><span class="hstat-num">40K+</span><span class="hstat-label">Affected downloads tracked</span></div>
+      <div><span class="hstat-num">6</span><span class="hstat-label">Coverage areas</span></div>
     </div>
   </div>
 </section>
@@ -467,15 +500,18 @@ body::after {
     <span class="section-label">Coverage Areas</span>
   </div>
   <div class="cat-grid">
-    <div class="cat-cell"><span class="cat-icon">🦠</span><div class="cat-name">Malware Analysis</div><div class="cat-count">Coming soon</div></div>
-    <div class="cat-cell"><span class="cat-icon">🔓</span><div class="cat-name">Vulnerability Research</div><div class="cat-count">Coming soon</div></div>
-    <div class="cat-cell"><span class="cat-icon">📡</span><div class="cat-name">Threat Intelligence</div><div class="cat-count">Coming soon</div></div>
-    <div class="cat-cell"><span class="cat-icon">🛡️</span><div class="cat-name">Incident Response</div><div class="cat-count">Coming soon</div></div>
+    <button class="cat-cell" data-area="0" type="button"><span class="cat-icon">🦠</span><div class="cat-name">Malware Analysis</div><div class="cat-count"><b>2</b> posts</div></button>
+    <button class="cat-cell" data-area="1" type="button"><span class="cat-icon">📡</span><div class="cat-name">Threat Intelligence</div><div class="cat-count"><b>3</b> posts</div></button>
+    <button class="cat-cell" data-area="2" type="button"><span class="cat-icon">🤖</span><div class="cat-name">AI & Emerging Tech</div><div class="cat-count"><b>2</b> posts</div></button>
+    <button class="cat-cell" data-area="3" type="button"><span class="cat-icon">📶</span><div class="cat-name">IoT & Privacy</div><div class="cat-count"><b>2</b> posts</div></button>
+    <button class="cat-cell" data-area="4" type="button"><span class="cat-icon">🎯</span><div class="cat-name">Red Team & Offense</div><div class="cat-count"><b>2</b> posts</div></button>
+    <button class="cat-cell" data-area="5" type="button"><span class="cat-icon">🏛️</span><div class="cat-name">Security Architecture</div><div class="cat-count"><b>2</b> posts</div></button>
   </div>
+  <div class="cat-posts" id="cat-posts"><span class="cat-hint">▸ Select an area to see its posts</span></div>
 </div>
 
 <!-- ABOUT SECTION -->
-<div class="terminal-section">
+<div class="terminal-section" id="meet">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
     <div>
       <div class="section-header" style="margin-bottom:20px;"><span class="section-label">About The Blog</span></div>
@@ -502,7 +538,7 @@ body::after {
           <div class="t-line"><span class="t-out green">✓ &nbsp;Zero vendor sponsorship. Zero fluff.</span></div>
           <div class="t-blank"></div>
           <div class="t-line"><span class="t-ps">$</span><span class="t-cmd">ls ./coverage/</span></div>
-          <div class="t-line"><span class="t-out amber">malware/ &nbsp;&nbsp;vulns/ &nbsp;&nbsp;threat_intel/ &nbsp;&nbsp;incident_response/</span></div>
+          <div class="t-line"><span class="t-out amber">malware/ &nbsp;threat_intel/ &nbsp;ai/ &nbsp;iot/ &nbsp;red_team/ &nbsp;architecture/</span></div>
           <div class="t-blank"></div>
           <div class="t-cursor-line">
             <span class="t-ps">$</span>
@@ -516,28 +552,19 @@ body::after {
       <div class="terminal-window">
         <div class="terminal-titlebar">
           <div class="tb-dot tb-red"></div><div class="tb-dot tb-yellow"></div><div class="tb-dot tb-green"></div>
-          <span class="tb-title">about_me.sh</span>
+          <span class="tb-title">about_me.sh — interactive</span>
         </div>
-        <div class="terminal-body">
-          <div class="t-line"><span class="t-ps">$</span><span class="t-cmd">whoami</span></div>
-          <div class="t-line"><span class="t-out">Sruthi S</span></div>
-          <div class="t-blank"></div>
-          <div class="t-line"><span class="t-ps">$</span><span class="t-cmd">cat ./bio.txt</span></div>
-          <div class="t-blank"></div>
-          <div class="t-line"><span class="t-out" style="color:var(--green);font-style:italic;"># My threat model includes bad actors,</span></div>
-          <div class="t-line"><span class="t-out" style="color:var(--green);font-style:italic;"># unpatched dependencies, and Mondays.</span></div>
-          <div class="t-blank"></div>
-          <div class="t-line"><span class="t-out">Security Analyst who gets unreasonably</span></div>
-          <div class="t-line"><span class="t-out">invested in packet captures at odd hours.</span></div>
-          <div class="t-line"><span class="t-out">I spin up VMs the way normal people make</span></div>
-          <div class="t-line"><span class="t-out">coffee, frequently and without warning.</span></div>
-          <div class="t-blank"></div>
-          <div class="t-line"><span class="t-ps">$</span><span class="t-cmd">cat ./stack.txt</span></div>
-          <div class="t-line"><span class="t-out amber">soc &nbsp;&nbsp;incident_response &nbsp;&nbsp;threat_intel</span></div>
-          <div class="t-blank"></div>
-          <div class="t-line"><span class="t-ps">$</span><span class="t-cmd">echo $MOTIVATION</span></div>
-          <div class="t-line"><span class="t-out green">"If I can break it, I can explain it."</span></div>
-          <div class="t-blank"></div>
+        <div class="term-chips" aria-label="Try a command">
+          <span class="chip-label">try:</span>
+          <button type="button" data-cmd="whoami">whoami</button><button type="button" data-cmd="skills">skills</button><button type="button" data-cmd="projects">projects</button><button type="button" data-cmd="posts">posts</button><button type="button" data-cmd="contact">contact</button><button type="button" data-cmd="help">help</button>
+        </div>
+        <div class="terminal-body term-live" id="term">
+          <div id="term-out">
+            <div class="t-line"><span class="t-out green"># Welcome. This terminal is real. Type a command below.</span></div>
+            <div class="t-line"><span class="t-out">Not sure where to start? Try <span class="t-kw">whoami</span> or <span class="t-kw">help</span>.</span></div>
+            <div class="t-blank"></div>
+          </div>
+          <label class="t-cursor-line term-input-line"><span class="t-ps">visitor@techcrit:~$</span><input id="term-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command" placeholder="type here…"></label>
         </div>
       </div>
     </div>
@@ -550,11 +577,12 @@ body::after {
     <div>
       <div class="nl-label">// Stay Updated</div>
       <div class="nl-heading">New Threats.<br>Zero Noise.</div>
-      <p class="nl-sub">Get notified when a new field report goes live. No newsletters, no digests. Just a ping when something real drops.</p>
+      <p class="nl-sub">Get notified when a new field report goes live. Follow along wherever you read: RSS, LinkedIn or GitHub.</p>
     </div>
     <div class="nl-form">
-      <input type="email" class="nl-input" placeholder="your@email.com">
-      <button class="nl-btn">Subscribe &nbsp;▸</button>
+      <a class="nl-btn" href="feed.xml">RSS Feed &nbsp;▸</a>
+      <a class="nl-btn nl-alt" href="https://www.linkedin.com/in/sruthisraman" target="_blank" rel="noopener">LinkedIn &nbsp;▸</a>
+      <a class="nl-btn nl-alt" href="https://github.com/sruthi1910" target="_blank" rel="noopener">GitHub &nbsp;▸</a>
     </div>
   </div>
 </div>
@@ -569,7 +597,7 @@ body::after {
     <li><a href="index.html">Home</a></li>
     <li><a href="Supplychain.html">Reports</a></li>
     <li><a href="blog/index.html">Archive</a></li>
-    <li><a href="#">About</a></li>
+    <li><a href="about.html">About</a></li>
   </ul>
   <div class="footer-copy">© 2026 Sruthi S &nbsp;·&nbsp; All rights reserved</div>
 </footer>
@@ -618,6 +646,84 @@ function type() {
   }
 }
 setTimeout(type, 2000);
+
+// ---------- coverage areas ----------
+const POSTS = {"supply": {"t": "Two Packages. One Week. The AI Supply Chain Almost Came Apart.", "u": "Supplychain.html", "d": "Apr 2026"}, "lgtv": {"t": "The TV Was Talking Behind My Back", "u": "lg-tv.html", "d": "Sep 2026"}, "redteam": {"t": "Case Study: Red Team Success in Global Fin Corp", "u": "blog/case-study-red-team-success-in-global-fin-corp.html", "d": "Oct 2024"}, "mitm": {"t": "Understanding Man-in-the-Middle Attacks on IoT Devices", "u": "blog/with-the-proliferation-of-iot-why-should-you-worry-about-having-an-iot-device-at-home.html", "d": "Apr 2022"}, "hermetic": {"t": "HermeticWiper: How It Affects Ukraine and Beyond", "u": "blog/hermeticwiper-what-do-we-need-to-know-about-this-new-malware.html", "d": "Mar 2022"}, "meta": {"t": "Why Metaverse? Is It Really Worth the Hype?", "u": "blog/why-metaverse-is-it-really-worth-the-hype.html", "d": "Feb 2022"}, "prepared": {"t": "Are We Really Prepared for Future Cyberattacks and Breaches?", "u": "blog/are-we-really-prepared-for-future-cyberattacks-and-breaches.html", "d": "Feb 2022"}, "arch": {"t": "Can the Modern Cybersecurity Architecture Combat Contemporary Risks?", "u": "blog/can-the-modern-cybersecurity-architecture-combat-contemporary-risks.html", "d": "Feb 2022"}};
+const AREAS = [{"icon": "🦠", "name": "Malware Analysis", "dir": "malware", "posts": ["hermetic", "supply"]}, {"icon": "📡", "name": "Threat Intelligence", "dir": "threat_intel", "posts": ["supply", "hermetic", "prepared"]}, {"icon": "🤖", "name": "AI & Emerging Tech", "dir": "ai", "posts": ["supply", "meta"]}, {"icon": "📶", "name": "IoT & Privacy", "dir": "iot", "posts": ["lgtv", "mitm"]}, {"icon": "🎯", "name": "Red Team & Offense", "dir": "red_team", "posts": ["redteam", "mitm"]}, {"icon": "🏛️", "name": "Security Architecture", "dir": "architecture", "posts": ["arch", "prepared"]}];
+const catBox = document.getElementById('cat-posts');
+document.querySelectorAll('.cat-cell[data-area]').forEach(cell => {
+  cell.addEventListener('click', () => {
+    document.querySelectorAll('.cat-cell').forEach(c => c.classList.remove('active'));
+    cell.classList.add('active');
+    const a = AREAS[+cell.dataset.area];
+    catBox.innerHTML = a.posts.map(k => `<a href="${POSTS[k].u}">${POSTS[k].t}<span>${POSTS[k].d}</span></a>`).join('');
+  });
+});
+
+// ---------- interactive terminal ----------
+const out = document.getElementById('term-out'), inp = document.getElementById('term-in'), term = document.getElementById('term');
+const L = (t, cls = '') => `<div class="t-line"><span class="t-out ${cls}">${t}</span></div>`;
+const B = '<div class="t-blank"></div>';
+const CMDS = {
+  help: () => L('Available commands:', 'green') + [
+      ['whoami', 'who runs this blog'], ['role', 'what I do right now'], ['skills', 'my security toolkit'],
+      ['experience', 'where I have worked'], ['education', 'degrees'], ['certs', 'certifications'],
+      ['projects', 'things I have built'], ['posts', 'every post on TECHCRIT'], ['areas', 'posts per coverage area'],
+      ['contact', 'find me online'], ['clear', 'clear the screen']]
+    .map(([c, d]) => L(`<span class="t-kw">${c.padEnd(11, ' ').replace(/ /g, '&nbsp;')}</span>${d}`)).join(''),
+  whoami: () => L('Sruthi Sivaraman', 'green') + L('AI Security Intern · Cleveland, OH') +
+    L('I break things in a lab so I can explain them on this blog.') + L('Type <span class="t-kw">role</span> or <span class="t-kw">skills</span> to dig deeper.'),
+  role: () => L('$ cat ./current_role.txt', 'green') + L('<b>AI Security Intern</b> (current)') +
+    L('Securing AI agents and the tools they plug into: guardrails that stop an agent reading secrets, MCP tooling for threat hunting, and detections for what agents do on a host.'),
+  skills: () => L('# AI security', 'green') +
+    L('AI agent guardrails (pre-execution hooks, deny rules) · MCP server development · LLM / AI supply-chain security · agent-assisted threat hunting') +
+    L('# detection & response', 'green') +
+    L('Splunk SPL · Sigma · Hayabusa · Wazuh · EDR triage · MITRE ATT&amp;CK mapping') +
+    L('# automation', 'green') + L('Cortex XSOAR · Shuffle · TheHive · Python · Bash') +
+    L('# network & forensics', 'green') + L('Packet capture · DNS / TLS SNI analysis · Kali · Windows event logs'),
+  experience: () => L('AI Security Intern — current', 'green') +
+    L('Junior Security Analyst — Incom Solutions · 2023 – 2024', 'green') + L('Cut false positives 30% across 5+ client environments with 25 tuned Splunk detections; triaged 40+ alerts a month.') +
+    L('Cyber Security Intern — Wipro · 2023', 'green') + L('Cut malicious-IP response from ~1 hour to under 20 minutes with a Cortex XSOAR playbook.'),
+  education: () => L('M.S. Information Systems, minor in Cybersecurity — Cleveland State University · 2026') +
+    L('B.Tech Computer Science (Information Security) — Vellore Institute of Technology · 2023'),
+  certs: () => L('CompTIA CySA+ · ISC2 CC · AWS Cloud Practitioner · Just Hacking Training: AI Sec Ops', 'green') +
+    L('WiCyS 2026 scholar · DEF CON 34 · WiCyS-SANS CTF 102/1,000'),
+  projects: () => [
+      ['mcp-hayabusa', 'MCP server that lets an AI agent hunt through Windows event logs and suggest Sigma rules'],
+      ['detection-workflow', 'guardrails that stop an AI coding agent from reading secrets'],
+      ['SOC-Automation-Lab', 'Wazuh + TheHive + Shuffle wired for end-to-end alert handling']]
+    .map(([r, d]) => L(`<a href="https://github.com/sruthi1910/${r}" target="_blank" rel="noopener">${r}</a> — ${d}`)).join(''),
+  posts: () => Object.values(POSTS).map(p => L(`<span class="t-kw">${p.d}</span>&nbsp; <a href="${p.u}">${p.t}</a>`)).join(''),
+  areas: () => AREAS.map(a => L(`${a.dir}/`.padEnd(14, ' ').replace(/ /g, '&nbsp;') + `<span class="t-kw">${a.posts.length}</span> posts`)).join(''),
+  contact: () => L('<a href="https://www.linkedin.com/in/sruthisraman" target="_blank" rel="noopener">linkedin.com/in/sruthisraman</a>') +
+    L('<a href="https://github.com/sruthi1910" target="_blank" rel="noopener">github.com/sruthi1910</a>') +
+    L('<a href="about.html">about.html</a> — the long version'),
+  ls: () => L('bio.txt &nbsp;skills/ &nbsp;projects/ &nbsp;posts/ &nbsp;contact.txt', 'amber'),
+  sudo: () => L('Nice try. Permission denied: this incident has been logged. 🙂', 'red'),
+};
+const ALIAS = { about: 'whoami', 'cat bio.txt': 'whoami', 'cat ./bio.txt': 'whoami', 'cat contact.txt': 'contact', blog: 'posts', 'ls posts': 'posts', 'ls projects': 'projects', exp: 'experience', work: 'experience', certifications: 'certs', '?': 'help', man: 'help' };
+const hist = []; let hi = 0;
+function esc(t) { return t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function run(raw) {
+  const cmd = raw.trim(); if (!cmd) return;
+  hist.push(cmd); hi = hist.length;
+  const key = cmd.toLowerCase();
+  if (key === 'clear') { out.innerHTML = ''; return; }
+  let html = `<div class="t-line"><span class="t-ps">visitor@techcrit:~$</span><span class="t-cmd">${esc(cmd)}</span></div>`;
+  const name = ALIAS[key] || (key.startsWith('sudo') ? 'sudo' : key.split(/\s+/)[0]);
+  html += CMDS[name] ? CMDS[name]() : L(`command not found: ${esc(cmd)} — type <span class="t-kw">help</span>`, 'red');
+  out.insertAdjacentHTML('beforeend', html + B);
+  term.scrollTop = term.scrollHeight;
+}
+if (inp) {
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { run(inp.value); inp.value = ''; }
+    else if (e.key === 'ArrowUp' && hi > 0) { inp.value = hist[--hi]; e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { inp.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, ''); e.preventDefault(); }
+  });
+  term.addEventListener('click', e => { if (!e.target.closest('a')) inp.focus({ preventScroll: true }); });
+  document.querySelectorAll('.term-chips button').forEach(b => b.addEventListener('click', () => { run(b.dataset.cmd); inp.focus({ preventScroll: true }); }));
+}
 
 const scrollBtn = document.getElementById('scroll-top');
 window.addEventListener('scroll', () => { scrollBtn.classList.toggle('visible', window.scrollY > 400); }, { passive: true });

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>TECHCRIT</title>
+  <link>https://sruthi1910.github.io/TECHCRIT/</link>
+  <atom:link href="https://sruthi1910.github.io/TECHCRIT/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Cybersecurity field notes by Sruthi Sivaraman: breach breakdowns, threat hunting and detection engineering.</description>
+  <language>en</language>
+  <lastBuildDate>Thu, 24 Sep 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>The TV Was Talking Behind My Back</title>
+    <link>https://sruthi1910.github.io/TECHCRIT/lg-tv.html</link>
+    <guid>https://sruthi1910.github.io/TECHCRIT/lg-tv.html</guid>
+    <pubDate>Thu, 24 Sep 2026 12:00:00 +0000</pubDate>
+    <description>An LG smart TV, a Kali hotspot, and a packet capture that showed what an idle television does when no one is watching.</description>
+  </item>
+  <item>
+    <title>Two Packages. One Week. The AI Supply Chain Almost Came Apart.</title>
+    <link>https://sruthi1910.github.io/TECHCRIT/Supplychain.html</link>
+    <guid>https://sruthi1910.github.io/TECHCRIT/Supplychain.html</guid>
+    <pubDate>Thu, 02 Apr 2026 12:00:00 +0000</pubDate>
+    <description>What I found when I went looking at LiteLLM and Axios after the alerts started rolling in, and what every engineering team should do before opening a terminal again.</description>
+  </item>
+  <item>
+    <title>Case Study: Red Team Success in Global Fin Corp</title>
+    <link>https://sruthi1910.github.io/TECHCRIT/blog/case-study-red-team-success-in-global-fin-corp.html</link>
+    <guid>https://sruthi1910.github.io/TECHCRIT/blog/case-study-red-team-success-in-global-fin-corp.html</guid>
+    <pubDate>Mon, 28 Oct 2024 12:00:00 +0000</pubDate>
+    <description>As cyber threats evolve, organizations increasingly rely on Red Team engagements to assess their defenses. Utilizing advanced tools like Cobalt Strike, Red Teams can simulate sophisticated attacks,…</description>
+  </item>
+  <item>
+    <title>Understanding Man-in-the-Middle Attacks on IoT Devices</title>
+    <link>https://sruthi1910.github.io/TECHCRIT/blog/with-the-proliferation-of-iot-why-should-you-worry-about-having-an-iot-device-at-home.html</link>
+    <guid>https://sruthi1910.github.io/TECHCRIT/blog/with-the-proliferation-of-iot-why-should-you-worry-about-having-an-iot-device-at-home.html</guid>
+    <pubDate>Tue, 19 Apr 2022 12:00:00 +0000</pubDate>
+    <description>Cyber-attacks have become sophisticated and frequent – with AI allowing them to automate breach attempts. Many organizations exploit cloud and IoT technology to expand their digital operations, but…</description>
+  </item>
+  <item>
+    <title>HermeticWiper: How It Affects Ukraine and Beyond</title>
+    <link>https://sruthi1910.github.io/TECHCRIT/blog/hermeticwiper-what-do-we-need-to-know-about-this-new-malware.html</link>
+    <guid>https://sruthi1910.github.io/TECHCRIT/blog/hermeticwiper-what-do-we-need-to-know-about-this-new-malware.html</guid>
+    <pubDate>Sun, 06 Mar 2022 12:00:00 +0000</pubDate>
+    <description>As the geopolitical tensions increase between Russia and Ukraine day by day, new malware is targeted against the Ukrainian infrastructure and its government departments. This was first deployed by…</description>
+  </item>
+  <item>
+    <title>WHY METAVERSE? IS IT REALLY WORTH THE HYPE?</title>
+    <link>https://sruthi1910.github.io/TECHCRIT/blog/why-metaverse-is-it-really-worth-the-hype.html</link>
+    <guid>https://sruthi1910.github.io/TECHCRIT/blog/why-metaverse-is-it-really-worth-the-hype.html</guid>
+    <pubDate>Mon, 21 Feb 2022 12:00:00 +0000</pubDate>
+    <description>Let us get this cleared first. What&#x27;s metaverse and where did it start? The word metaverse is a portmantologism of the Greek term Meta and the English word universe. Meta in Greek is traditionally…</description>
+  </item>
+  <item>
+    <title>Are we really prepared for future cyberattacks and breaches?</title>
+    <link>https://sruthi1910.github.io/TECHCRIT/blog/are-we-really-prepared-for-future-cyberattacks-and-breaches.html</link>
+    <guid>https://sruthi1910.github.io/TECHCRIT/blog/are-we-really-prepared-for-future-cyberattacks-and-breaches.html</guid>
+    <pubDate>Mon, 21 Feb 2022 12:00:00 +0000</pubDate>
+    <description>The risk of cyber-attacks has grown over years. Ever since 2018 mankind has seen terrific data breaches and attacks. Every growing technology is accompanied by its own security risks and is not…</description>
+  </item>
+  <item>
+    <title>Can the modern cybersecurity architecture combat contemporary risks?</title>
+    <link>https://sruthi1910.github.io/TECHCRIT/blog/can-the-modern-cybersecurity-architecture-combat-contemporary-risks.html</link>
+    <guid>https://sruthi1910.github.io/TECHCRIT/blog/can-the-modern-cybersecurity-architecture-combat-contemporary-risks.html</guid>
+    <pubDate>Mon, 21 Feb 2022 12:00:00 +0000</pubDate>
+    <description>Work is an action, no longer a place. Modern technology made this viable years ago, however operating remotely wasn&#x27;t a fact for many till 2020 while a global pandemic moved the features of the…</description>
+  </item>
+</channel>
+</rss>
