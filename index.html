@@ -332,9 +332,65 @@ button.cat-cell { border: none; text-align: left; font: inherit; color: inherit;
 .nl-alt:hover { border-color: var(--red); background: transparent; }
 @media (max-width: 900px) { .cat-grid { grid-template-columns: 1fr 1fr; } }
 
+/* ===== aura ===== */
+#boot{position:fixed;inset:0;z-index:10000;background:#05050b;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:26px;transition:opacity .6s ease,visibility .6s;cursor:pointer}
+#boot.gone{opacity:0;visibility:hidden}
+.boot-fp{width:120px;filter:drop-shadow(0 0 18px rgba(191,44,44,.55))}
+.boot-fp path{stroke-width:1.6;stroke-dasharray:120;stroke-dashoffset:120;animation:fpdraw 1.1s ease forwards}
+.boot-fp path.r{stroke:#bf2c2c}.boot-fp path.g{stroke:#00ff88}
+.boot-fp path:nth-child(2){animation-delay:.08s}.boot-fp path:nth-child(3){animation-delay:.16s}.boot-fp path:nth-child(4){animation-delay:.24s}
+.boot-fp path:nth-child(5){animation-delay:.32s}.boot-fp path:nth-child(6){animation-delay:.4s}.boot-fp path:nth-child(7){animation-delay:.48s}.boot-fp path:nth-child(8){animation-delay:.56s}
+@keyframes fpdraw{to{stroke-dashoffset:0}}
+.boot-scan{position:relative;width:150px;height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.boot-scan::after{content:"";position:absolute;left:0;right:0;height:2px;background:#00ff88;box-shadow:0 0 14px #00ff88,0 0 30px #00ff88;top:0;animation:scanline 1.3s ease-in-out .2s 2 alternate;opacity:0}
+@keyframes scanline{0%{top:0;opacity:1}100%{top:100%;opacity:1}}
+.boot-log{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;color:#6a6a8a;min-height:96px;width:min(420px,86vw);line-height:1.9}
+.boot-log .ok{color:#00ff88}.boot-log .warn{color:#ffaa00}
+.boot-granted{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:.3em;color:#00ff88;text-shadow:0 0 18px rgba(0,255,136,.6);opacity:0;transition:opacity .25s}
+.boot-granted.on{opacity:1;animation:flick .35s steps(2) 2}
+@keyframes flick{50%{opacity:.2}}
+.boot-skip{position:absolute;bottom:28px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.25em;color:#3a3a55;text-transform:uppercase}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+.hero{position:relative;overflow:hidden}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:2;
+  background:radial-gradient(circle,rgba(191,44,44,.13),rgba(191,44,44,.04) 40%,transparent 70%);transform:translate3d(-999px,-999px,0);transition:opacity .4s;mix-blend-mode:screen}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+#sound{position:fixed;left:24px;bottom:28px;z-index:9000;width:44px;height:44px;border:1px solid var(--border);background:rgba(13,13,24,.85);color:var(--muted);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);transition:color .2s,border-color .2s,box-shadow .2s}
+#sound:hover{border-color:var(--red);color:var(--bright)}
+#sound.on{color:var(--green);border-color:rgba(0,255,136,.4);box-shadow:0 0 14px rgba(0,255,136,.25)}
+#sound .tip{position:absolute;left:52px;white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);opacity:0;transition:opacity .2s;pointer-events:none}
+#sound:hover .tip{opacity:1}
+body.captured::before{animation:capflash .7s ease}
+@keyframes capflash{0%{background-color:rgba(0,255,136,.0)}20%{background-color:rgba(0,255,136,.18)}100%{background-color:rgba(0,255,136,0)}}
+body.captured .hero-inner,body.captured .terminal-section{animation:glitchshake .45s steps(3)}
+@keyframes glitchshake{0%{transform:translate(0)}25%{transform:translate(-3px,1px);filter:hue-rotate(40deg)}50%{transform:translate(3px,-1px)}75%{transform:translate(-1px,2px);filter:hue-rotate(-30deg)}100%{transform:none;filter:none}}
+.status-bar a svg{animation:fppulse 3.2s ease-in-out infinite}
+@keyframes fppulse{0%,100%{filter:drop-shadow(0 0 0 rgba(191,44,44,0))}50%{filter:drop-shadow(0 0 7px rgba(191,44,44,.75))}}
+@media (hover:none){#glow{display:none}}
+@media (prefers-reduced-motion:reduce){
+  #boot,#net,#glow{display:none!important}
+  .reveal{opacity:1;transform:none;transition:none}
+  .status-bar a svg{animation:none}
+  body.captured .hero-inner,body.captured .terminal-section{animation:none}
+}
+
 </style>
 </head>
 <body>
+<div id="boot" aria-hidden="true">
+  <div class="boot-scan"><svg viewBox="0 0 40 46" fill="none" stroke-linecap="round" stroke-linejoin="round" class="boot-fp">
+<path class="r" d="M3 30 V20 A17 19 0 0 1 37 20 V24"/><path class="r" d="M6 36 V21 A14 16 0 0 1 17.4 6.2"/><path class="r" d="M23 6.2 A14 16 0 0 1 34 21 V30"/>
+<path class="r" d="M9 40 V22 A11 13 0 0 1 31 22 V35"/><path class="r" d="M12 42 V22 A8 10 0 0 1 23 12.6"/><path class="r" d="M26 14.5 A8 10 0 0 1 28 22 V38"/>
+<path class="g" d="M15 37 V22 A5 7 0 0 1 25 22 V42"/><path class="r" d="M18 32 V22 A2 3.5 0 0 1 22 22 V40"/></svg></div>
+  <div class="boot-log" id="boot-log"></div>
+  <div class="boot-granted" id="boot-granted">ACCESS GRANTED</div>
+  <div class="boot-skip">click or press any key to skip</div>
+</div>
+<div id="glow" aria-hidden="true"></div>
+<button id="sound" type="button" aria-pressed="false" aria-label="Toggle sound effects">🔇<span class="tip">sound off</span></button>
+
 <!-- Recon pays off. You read the source.
      flag{view_source_is_recon}
      Submit it in the terminal: submit flag{...} -->
@@ -728,6 +784,7 @@ function run(raw) {
   const name = ALIAS[key] || (key.startsWith('sudo') ? 'sudo' : key.split(/\s+/)[0]);
   html += CMDS[name] ? CMDS[name](cmd) : L(`command not found: ${esc(cmd)} — type <span class="t-kw">help</span>`, 'red');
   out.insertAdjacentHTML('beforeend', html + B);
+  if (window.sfx) sfx(CMDS[name] ? 'cmd' : 'err');
   term.scrollTop = term.scrollHeight;
 }
 if (inp) {
@@ -784,8 +841,8 @@ Object.assign(CMDS, {
   submit: c => { const flag = c.trim().split(/\s+/).slice(1).join(' ');
     const id = 'sub' + Date.now();
     sha256(flag).then(h => { const k = Object.keys(CTF).find(x => CTF[x] === h); const el = document.getElementById(id); if (!el) return;
-      if (!k) { el.innerHTML = L('✗ not a valid flag. Keep hunting.', 'red'); return; }
-      const got = ctfGet(); const fresh = !got.includes(k); if (fresh) { got.push(k); ctfSet(got); }
+      if (!k) { el.innerHTML = L('✗ not a valid flag. Keep hunting.', 'red'); if (window.captureFx) captureFx(false); return; }
+      const got = ctfGet(); const fresh = !got.includes(k); if (fresh) { got.push(k); ctfSet(got); if (window.captureFx) captureFx(true); }
       el.innerHTML = L(fresh ? `✓ correct! "${k}" captured — ${got.length}/5` : `✓ already captured "${k}" — ${got.length}/5`, 'green') +
         (got.length === 5 ? L('🏆 All 5 flags. You think like an attacker. Screenshot this and tag me on LinkedIn.', 'amber') : '');
       term.scrollTop = term.scrollHeight; });
@@ -799,6 +856,123 @@ console.log('%cYou opened the console. You are my kind of reader.', 'color:#00ff
 console.log('%cHere is a flag for your trouble: flag{console_whisperer}  (submit it in the terminal)', 'color:#e6edf3;font-family:monospace');
 console.log('%cRecruiter or hiring manager? Type hire() and press Enter.', 'color:#ffb020;font-family:monospace;font-weight:bold');
 window.hire = () => { console.log('%cSruthi Sivaraman — AI Security Intern\nDetection engineering · incident response · securing AI agents\nCySA+ · ISC2 CC · AWS CP · WiCyS 2026 scholar\nLinkedIn: https://www.linkedin.com/in/sruthisraman\nGitHub:   https://github.com/sruthi1910', 'color:#00ff88;font-family:monospace;font-size:13px;line-height:1.6'); return '👋 Let\'s talk.'; };
+
+// ===== aura =====
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store = { get: k => { try { return sessionStorage.getItem(k) || localStorage.getItem(k); } catch (_) { return null; } },
+                  sess: (k, v) => { try { sessionStorage.setItem(k, v); } catch (_) {} },
+                  local: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} } };
+
+  // ---- sound (synthesized, off by default) ----
+  let AC = null, soundOn = false;
+  try { soundOn = localStorage.getItem('techcrit_sound') === 'on'; } catch (_) {}
+  const btn = document.getElementById('sound');
+  const paint = () => { btn.classList.toggle('on', soundOn); btn.setAttribute('aria-pressed', soundOn);
+    btn.firstChild.nodeValue = soundOn ? '🔊' : '🔇'; btn.querySelector('.tip').textContent = soundOn ? 'sound on' : 'sound off'; };
+  function tone(f, d, type = 'sine', v = 0.05, slide) {
+    if (!soundOn) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+      o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+      g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + 0.02);
+    } catch (_) {}
+  }
+  window.sfx = kind => ({
+    key: () => tone(1800 + Math.random() * 600, 0.025, 'square', 0.012),
+    cmd: () => tone(660, 0.08, 'triangle', 0.04, 990),
+    win: () => { tone(523, 0.12, 'triangle', 0.06); setTimeout(() => tone(659, 0.12, 'triangle', 0.06), 110); setTimeout(() => tone(1047, 0.3, 'triangle', 0.06), 220); },
+    err: () => tone(160, 0.22, 'sawtooth', 0.04, 90),
+    boot: () => tone(220, 0.5, 'sine', 0.04, 880),
+  }[kind] || (() => {}))();
+  paint();
+  btn.addEventListener('click', () => { soundOn = !soundOn; store.local('techcrit_sound', soundOn ? 'on' : 'off'); paint(); sfx('cmd'); });
+
+  // ---- capture glitch ----
+  window.captureFx = ok => {
+    sfx(ok ? 'win' : 'err'); if (!ok || RM) return;
+    document.body.classList.remove('captured'); void document.body.offsetWidth; document.body.classList.add('captured');
+    setTimeout(() => document.body.classList.remove('captured'), 800);
+  };
+  const tin = document.getElementById('term-in');
+  if (tin) tin.addEventListener('input', () => sfx('key'));
+
+  // ---- boot sequence (once per visit) ----
+  const boot = document.getElementById('boot');
+  if (RM || store.get('techcrit_booted')) { boot.remove(); }
+  else {
+    store.sess('techcrit_booted', '1');
+    const log = document.getElementById('boot-log');
+    const lines = [['[ OK ]', 'mounting /techcrit/field_notes'], ['[ OK ]', 'loading threat feed · 8 reports'], ['[ .. ]', 'scanning visitor fingerprint'], ['[ OK ]', 'identity: curious human'], ['[WARN]', '5 flags detected on this host']];
+    let i = 0, done = false;
+    const end = () => { if (done) return; done = true; boot.classList.add('gone'); setTimeout(() => boot.remove(), 700);
+      removeEventListener('keydown', end); };
+    boot.addEventListener('click', end); addEventListener('keydown', end);
+    const next = () => {
+      if (done) return;
+      if (i < lines.length) {
+        const [tag, txt] = lines[i++];
+        log.insertAdjacentHTML('beforeend', `<div><span class="${tag.includes('WARN') ? 'warn' : 'ok'}">${tag}</span> ${txt}</div>`);
+        setTimeout(next, 260);
+      } else { document.getElementById('boot-granted').classList.add('on'); sfx('boot'); setTimeout(end, 900); }
+    };
+    setTimeout(next, 350);
+  }
+
+  // ---- cursor glow ----
+  const glow = document.getElementById('glow');
+  if (!RM && matchMedia('(hover:hover)').matches) {
+    let x = -999, y = -999, gx = x, gy = y, raf = 0;
+    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(step); }, { passive: true });
+    function step() { gx += (x - gx) * 0.18; gy += (y - gy) * 0.18; glow.style.transform = `translate3d(${gx}px,${gy}px,0)`;
+      raf = Math.abs(x - gx) + Math.abs(y - gy) > 0.5 ? requestAnimationFrame(step) : 0; }
+  } else if (glow) glow.remove();
+
+  // ---- network canvas in hero ----
+  const hero = document.querySelector('.hero');
+  if (hero && !RM) {
+    const c = document.createElement('canvas'); c.id = 'net'; hero.prepend(c);
+    const ctx = c.getContext('2d'); let W, H, dpr, nodes = [], mouse = { x: -1e4, y: -1e4 }, running = true;
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(70, W * H / 16000));
+      nodes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, g: Math.random() < .14 })); };
+    size(); addEventListener('resize', size);
+    hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; }, { passive: true });
+    hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; });
+    new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) requestAnimationFrame(draw); }).observe(hero);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && running) requestAnimationFrame(draw); });
+    function draw() {
+      if (!running || document.hidden) return;
+      ctx.clearRect(0, 0, W, H);
+      for (const n of nodes) {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > W) n.vx *= -1; if (n.y < 0 || n.y > H) n.vy *= -1;
+        const dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+        if (dm < 160) { n.x += (n.x - mouse.x) / dm * .35; n.y += (n.y - mouse.y) / dm * .35; }
+      }
+      for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 130) { ctx.strokeStyle = `rgba(191,44,44,${(1 - d / 130) * .22})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      }
+      for (const n of nodes) {
+        const near = Math.hypot(n.x - mouse.x, n.y - mouse.y) < 160;
+        ctx.fillStyle = n.g ? 'rgba(0,255,136,.75)' : `rgba(191,44,44,${near ? .9 : .55})`;
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.g ? 1.8 : 1.4, 0, 7); ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+
+  // ---- scroll reveal ----
+  const targets = document.querySelectorAll('.section, .categories, .terminal-section, .newsletter-section, .site-footer');
+  if (!RM && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+    targets.forEach(t => { t.classList.add('reveal'); io.observe(t); });
+  }
+})();
 
 const scrollBtn = document.getElementById('scroll-top');
 window.addEventListener('scroll', () => { scrollBtn.classList.toggle('visible', window.scrollY > 400); }, { passive: true });
