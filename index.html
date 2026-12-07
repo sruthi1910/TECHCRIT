@@ -6,6 +6,17 @@
 <link rel="alternate" type="application/rss+xml" title="TECHCRIT Feed" href="https://sruthi1910.github.io/TECHCRIT/feed.xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TECHCRIT — Cybersecurity Intelligence</title>
+<meta property="og:site_name" content="TECHCRIT">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TECHCRIT">
+<meta property="og:description" content="Real attacks, real payloads, real mitigations. Breach breakdowns, threat hunting and detection engineering by Sruthi Sivaraman.">
+<meta property="og:url" content="https://sruthi1910.github.io/TECHCRIT/">
+<meta property="og:image" content="https://sruthi1910.github.io/TECHCRIT/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sruthi1910.github.io/TECHCRIT/assets/og/home.jpg">
+<meta name="author" content="Sruthi Sivaraman">
 <meta name="description" content="TECHCRIT is a cybersecurity blog by Sruthi Sivaraman: hands-on breach breakdowns, threat hunting, packet captures and detection engineering.">
 <link rel="canonical" href="https://sruthi1910.github.io/TECHCRIT/">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Bebas+Neue&family=Lora:ital,wght@1,400&display=swap" rel="stylesheet">
@@ -324,6 +335,9 @@ button.cat-cell { border: none; text-align: left; font: inherit; color: inherit;
 </style>
 </head>
 <body>
+<!-- Recon pays off. You read the source.
+     flag{view_source_is_recon}
+     Submit it in the terminal: submit flag{...} -->
 
 <!-- STATUS BAR -->
 <div class="status-bar">
@@ -556,12 +570,13 @@ button.cat-cell { border: none; text-align: left; font: inherit; color: inherit;
         </div>
         <div class="term-chips" aria-label="Try a command">
           <span class="chip-label">try:</span>
-          <button type="button" data-cmd="whoami">whoami</button><button type="button" data-cmd="skills">skills</button><button type="button" data-cmd="projects">projects</button><button type="button" data-cmd="posts">posts</button><button type="button" data-cmd="contact">contact</button><button type="button" data-cmd="help">help</button>
+          <button type="button" data-cmd="whoami">whoami</button><button type="button" data-cmd="skills">skills</button><button type="button" data-cmd="projects">projects</button><button type="button" data-cmd="posts">posts</button><button type="button" data-cmd="contact">contact</button><button type="button" data-cmd="ctf">🚩 ctf</button><button type="button" data-cmd="help">help</button>
         </div>
         <div class="terminal-body term-live" id="term">
           <div id="term-out">
             <div class="t-line"><span class="t-out green"># Welcome. This terminal is real. Type a command below.</span></div>
             <div class="t-line"><span class="t-out">Not sure where to start? Try <span class="t-kw">whoami</span> or <span class="t-kw">help</span>.</span></div>
+            <div class="t-line"><span class="t-out amber">🚩 5 flags are hidden on this site. Type <span class="t-kw">ctf</span> to play.</span></div>
             <div class="t-blank"></div>
           </div>
           <label class="t-cursor-line term-input-line"><span class="t-ps">visitor@techcrit:~$</span><input id="term-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command" placeholder="type here…"></label>
@@ -711,7 +726,7 @@ function run(raw) {
   if (key === 'clear') { out.innerHTML = ''; return; }
   let html = `<div class="t-line"><span class="t-ps">visitor@techcrit:~$</span><span class="t-cmd">${esc(cmd)}</span></div>`;
   const name = ALIAS[key] || (key.startsWith('sudo') ? 'sudo' : key.split(/\s+/)[0]);
-  html += CMDS[name] ? CMDS[name]() : L(`command not found: ${esc(cmd)} — type <span class="t-kw">help</span>`, 'red');
+  html += CMDS[name] ? CMDS[name](cmd) : L(`command not found: ${esc(cmd)} — type <span class="t-kw">help</span>`, 'red');
   out.insertAdjacentHTML('beforeend', html + B);
   term.scrollTop = term.scrollHeight;
 }
@@ -724,6 +739,66 @@ if (inp) {
   term.addEventListener('click', e => { if (!e.target.closest('a')) inp.focus({ preventScroll: true }); });
   document.querySelectorAll('.term-chips button').forEach(b => b.addEventListener('click', () => { run(b.dataset.cmd); inp.focus({ preventScroll: true }); }));
 }
+
+// ---------- terminal extras + hidden CTF ----------
+const CTF_KEY = 'techcrit_ctf';
+const CTF = { source: '7a80f308e7d3c86589ac38394f24154bf36149b8ad833f728c9e0ddeed29693e', console: 'c65719dce54bacbb25bb4f35b33d6c09a4175fb9d2a8b2e24ea3fb6a40a08be5', logo: '57bfa966c681ebca7aa2b2eccdeb586a98b1ca9442b05cea471d39e87d3506c0', terminal: '59d5ff9249209fff453fbb628714ee3d2b7bee0d793b4cc4ada051a1b51273e7', archive: 'e65e69a16060b9dd995a3ad0c8eca3210e063fb7a8284e4b42b1d573f69280d0' };
+const CTF_HINTS = {
+  source: 'Recon starts with what the server already gave you. View the page source.',
+  console: 'Developers leave notes where developers look. Open the browser console (F12).',
+  logo: 'Every fingerprint is unique. Open the logo file itself: assets/logo-fingerprint.svg. Then decode what you find.',
+  terminal: 'Some files hide from a plain ls. Then remember Caesar, shifted by 13.',
+  archive: 'The archive remembers 2022. One old malware post hides a comment.' };
+const ctfGet = () => { try { return JSON.parse(localStorage.getItem(CTF_KEY)) || []; } catch (_) { return []; } };
+const ctfSet = v => { try { localStorage.setItem(CTF_KEY, JSON.stringify(v)); } catch (_) {} };
+async function sha256(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+const POST_LIST = Object.values(POSTS).sort((a, b) => new Date('1 ' + b.d) - new Date('1 ' + a.d));
+Object.assign(CMDS, {
+  help: () => L('Available commands:', 'green') + [
+      ['whoami', 'who runs this blog'], ['role', 'what I do right now'], ['skills', 'my security toolkit'],
+      ['experience', 'where I have worked'], ['education', 'degrees'], ['certs', 'certifications'],
+      ['projects', 'things I have built'], ['posts', 'every post, numbered'], ['open 3', 'open post number 3'],
+      ['areas', 'posts per coverage area'], ['nmap', 'scan this site'], ['ctf', '🚩 play the hidden capture-the-flag'],
+      ['contact', 'find me online'], ['clear', 'clear the screen']]
+    .map(([c, d]) => L(`<span class="t-kw">${c.padEnd(11, ' ').replace(/ /g, '&nbsp;')}</span>${d}`)).join(''),
+  posts: () => POST_LIST.map((p, i) => L(`<span class="t-kw">[${i + 1}]</span> ${p.d}&nbsp; <a href="${p.u}">${p.t}</a>`)).join('') + L('Type <span class="t-kw">open 1</span> to read one.'),
+  open: c => { const n = parseInt((c.split(/\s+/)[1] || ''), 10); const p = POST_LIST[n - 1];
+    if (!p) return L(`usage: open &lt;1-${POST_LIST.length}&gt; — type <span class="t-kw">posts</span> for the list`, 'red');
+    setTimeout(() => { location.href = p.u; }, 600); return L(`opening [${n}] ${p.t} …`, 'green'); },
+  nmap: () => L('Starting Nmap 7.95 against techcrit.sec', 'green') + L('PORT &nbsp;&nbsp;&nbsp;&nbsp;STATE &nbsp;&nbsp;&nbsp;SERVICE') +
+    L('22/tcp &nbsp;&nbsp;open &nbsp;&nbsp;&nbsp;&nbsp;whoami &nbsp;&nbsp;&nbsp;&nbsp;(the author)') +
+    L(`80/tcp &nbsp;&nbsp;open &nbsp;&nbsp;&nbsp;&nbsp;posts &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(${POST_LIST.length} reports)`) +
+    L('443/tcp &nbsp;open &nbsp;&nbsp;&nbsp;&nbsp;projects &nbsp;&nbsp;(github)') +
+    L('1337/tcp open &nbsp;&nbsp;&nbsp;&nbsp;ctf &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5 flags hidden)', 'amber') +
+    L('8080/tcp filtered secrets &nbsp;&nbsp;&nbsp;(nice try)', 'red') + L('Nmap done: 1 IP address (1 host up) scanned. Try <span class="t-kw">ctf</span>.'),
+  ls: c => /-\w*a/.test(c) ? L('.secret &nbsp;bio.txt &nbsp;skills/ &nbsp;projects/ &nbsp;posts/ &nbsp;contact.txt', 'amber')
+                           : L('bio.txt &nbsp;skills/ &nbsp;projects/ &nbsp;posts/ &nbsp;contact.txt', 'amber'),
+  cat: c => { const a = (c.split(/\s+/)[1] || '').replace(/^\.\//, '');
+    if (a === '.secret') return L('synt{uvqqra_va_cynva_fvtug}', 'green') + L('# hmm. that does not look like English. yet.');
+    if (/^\d+$/.test(a)) return CMDS.open('open ' + a);
+    return L(`cat: ${esc(a || '')}: No such file — try <span class="t-kw">ls</span>`, 'red'); },
+  ctf: () => { const got = ctfGet();
+    return L(`🚩 TECHCRIT CTF — ${got.length}/5 flags captured`, 'green') +
+      L('Five flags (format flag{...}) are hidden on this site. Submit with <span class="t-kw">submit flag{...}</span>') +
+      Object.keys(CTF).map(k => L((got.includes(k) ? '✓ ' : '· ') + `<b>${k}</b> — ${got.includes(k) ? 'captured' : CTF_HINTS[k]}`, got.includes(k) ? 'green' : '')).join(''); },
+  submit: c => { const flag = c.trim().split(/\s+/).slice(1).join(' ');
+    const id = 'sub' + Date.now();
+    sha256(flag).then(h => { const k = Object.keys(CTF).find(x => CTF[x] === h); const el = document.getElementById(id); if (!el) return;
+      if (!k) { el.innerHTML = L('✗ not a valid flag. Keep hunting.', 'red'); return; }
+      const got = ctfGet(); const fresh = !got.includes(k); if (fresh) { got.push(k); ctfSet(got); }
+      el.innerHTML = L(fresh ? `✓ correct! "${k}" captured — ${got.length}/5` : `✓ already captured "${k}" — ${got.length}/5`, 'green') +
+        (got.length === 5 ? L('🏆 All 5 flags. You think like an attacker. Screenshot this and tag me on LinkedIn.', 'amber') : '');
+      term.scrollTop = term.scrollHeight; });
+    return flag ? `<div id="${id}">${L('checking…')}</div>` : L('usage: submit flag{...}', 'red'); },
+});
+
+// ---------- console message for the curious (and recruiters) ----------
+console.log('%c\n   ((((((\n  ((    ))\n (( (( )) ))\n (( (( )) ))   TECHCRIT\n (( ((  ))     field notes by Sruthi Sivaraman\n',
+  'color:#bf2c2c;font-family:monospace;font-size:12px;line-height:1.2');
+console.log('%cYou opened the console. You are my kind of reader.', 'color:#00ff88;font-family:monospace;font-size:13px');
+console.log('%cHere is a flag for your trouble: flag{console_whisperer}  (submit it in the terminal)', 'color:#e6edf3;font-family:monospace');
+console.log('%cRecruiter or hiring manager? Type hire() and press Enter.', 'color:#ffb020;font-family:monospace;font-weight:bold');
+window.hire = () => { console.log('%cSruthi Sivaraman — AI Security Intern\nDetection engineering · incident response · securing AI agents\nCySA+ · ISC2 CC · AWS CP · WiCyS 2026 scholar\nLinkedIn: https://www.linkedin.com/in/sruthisraman\nGitHub:   https://github.com/sruthi1910', 'color:#00ff88;font-family:monospace;font-size:13px;line-height:1.6'); return '👋 Let\'s talk.'; };
 
 const scrollBtn = document.getElementById('scroll-top');
 window.addEventListener('scroll', () => { scrollBtn.classList.toggle('visible', window.scrollY > 400); }, { passive: true });
