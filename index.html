@@ -376,6 +376,28 @@ body.captured .hero-inner,body.captured .terminal-section{animation:glitchshake 
   body.captured .hero-inner,body.captured .terminal-section{animation:none}
 }
 
+/* ===== aura v2 ===== */
+.boot-choice{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;pointer-events:none}
+.boot-choice.on{opacity:1;transform:none;pointer-events:auto}
+.boot-choice button{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;padding:14px 24px;transition:all .2s}
+#enter-sound{background:#00ff88;color:#04140c;border:none;font-weight:700;box-shadow:0 0 24px rgba(0,255,136,.45);animation:breathe 1.6s ease-in-out infinite}
+#enter-sound:hover{box-shadow:0 0 40px rgba(0,255,136,.8);transform:translateY(-2px)}
+#enter-silent{background:transparent;color:#5a5a7a;border:1px solid #23233a}
+#enter-silent:hover{color:#c8c8d8;border-color:#5a5a7a}
+@keyframes breathe{50%{box-shadow:0 0 38px rgba(0,255,136,.75)}}
+#sound.nudge{animation:nudge 1.2s ease-in-out 3}
+#sound.nudge .tip{opacity:1}
+@keyframes nudge{50%{box-shadow:0 0 18px rgba(0,255,136,.6);border-color:#00ff88;color:#00ff88}}
+body.redteam{--green:#ff4040;--amber:#ff7a1a;--green-dim:#661010}
+body.redteam .logo-tech{color:#ff4040;text-shadow:0 0 40px rgba(255,64,64,.6)}
+body.redteam::after{background-color:rgba(255,0,0,.05)}
+body.redteam .ticker-wrap{animation:alarmbg .9s steps(2) infinite}
+@keyframes alarmbg{50%{background:#5a0000}}
+#rt-banner{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);z-index:9500;background:#b00000;color:#fff;font-family:'IBM Plex Mono',monospace;
+  font-size:12px;letter-spacing:.3em;padding:10px 22px;opacity:0;transition:all .35s;pointer-events:none;box-shadow:0 0 30px rgba(255,0,0,.6)}
+#rt-banner.on{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){#enter-sound{animation:none}body.redteam .ticker-wrap{animation:none}}
+
 </style>
 </head>
 <body>
@@ -386,9 +408,11 @@ body.captured .hero-inner,body.captured .terminal-section{animation:glitchshake 
 <path class="g" d="M15 37 V22 A5 7 0 0 1 25 22 V42"/><path class="r" d="M18 32 V22 A2 3.5 0 0 1 22 22 V40"/></svg></div>
   <div class="boot-log" id="boot-log"></div>
   <div class="boot-granted" id="boot-granted">ACCESS GRANTED</div>
-  <div class="boot-skip">click or press any key to skip</div>
+  <div class="boot-choice" id="boot-choice"><button type="button" id="enter-sound">▸ enter with sound 🔊</button><button type="button" id="enter-silent">enter silently</button></div>
+  <div class="boot-skip">click to skip ahead</div>
 </div>
 <div id="glow" aria-hidden="true"></div>
+<div id="rt-banner" role="status">⚠ RED TEAM MODE ENGAGED</div>
 <button id="sound" type="button" aria-pressed="false" aria-label="Toggle sound effects">🔇<span class="tip">sound off</span></button>
 
 <!-- Recon pays off. You read the source.
@@ -770,6 +794,7 @@ const CMDS = {
     L('<a href="https://github.com/sruthi1910" target="_blank" rel="noopener">github.com/sruthi1910</a>') +
     L('<a href="about.html">about.html</a> — the long version'),
   ls: () => L('bio.txt &nbsp;skills/ &nbsp;projects/ &nbsp;posts/ &nbsp;contact.txt', 'amber'),
+  redteam: () => L(window.redTeam ? window.redTeam() : 'not available', 'red'),
   sudo: () => L('Nice try. Permission denied: this incident has been logged. 🙂', 'red'),
 };
 const ALIAS = { about: 'whoami', 'cat bio.txt': 'whoami', 'cat ./bio.txt': 'whoami', 'cat contact.txt': 'contact', blog: 'posts', 'ls posts': 'posts', 'ls projects': 'projects', exp: 'experience', work: 'experience', certifications: 'certs', '?': 'help', man: 'help' };
@@ -857,85 +882,149 @@ console.log('%cHere is a flag for your trouble: flag{console_whisperer}  (submit
 console.log('%cRecruiter or hiring manager? Type hire() and press Enter.', 'color:#ffb020;font-family:monospace;font-weight:bold');
 window.hire = () => { console.log('%cSruthi Sivaraman — AI Security Intern\nDetection engineering · incident response · securing AI agents\nCySA+ · ISC2 CC · AWS CP · WiCyS 2026 scholar\nLinkedIn: https://www.linkedin.com/in/sruthisraman\nGitHub:   https://github.com/sruthi1910', 'color:#00ff88;font-family:monospace;font-size:13px;line-height:1.6'); return '👋 Let\'s talk.'; };
 
-// ===== aura =====
+// ===== aura ===== techcrit_aura_v2
 (() => {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const store = { get: k => { try { return sessionStorage.getItem(k) || localStorage.getItem(k); } catch (_) { return null; } },
-                  sess: (k, v) => { try { sessionStorage.setItem(k, v); } catch (_) {} },
-                  local: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} } };
+  const ls = { get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} } };
+  const ss = { get: k => { try { return sessionStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (_) {} } };
 
-  // ---- sound (synthesized, off by default) ----
-  let AC = null, soundOn = false;
-  try { soundOn = localStorage.getItem('techcrit_sound') === 'on'; } catch (_) {}
-  const btn = document.getElementById('sound');
-  const paint = () => { btn.classList.toggle('on', soundOn); btn.setAttribute('aria-pressed', soundOn);
-    btn.firstChild.nodeValue = soundOn ? '🔊' : '🔇'; btn.querySelector('.tip').textContent = soundOn ? 'sound on' : 'sound off'; };
-  function tone(f, d, type = 'sine', v = 0.05, slide) {
-    if (!soundOn) return;
+  // ---------- sound engine ----------
+  let AC = null, master = null, noiseBuf = null, amb = null, pingTimer = 0;
+  let soundOn = ls.get('techcrit_sound') === 'on';
+  function ctx() {
+    if (!AC) {
+      AC = new (window.AudioContext || window.webkitAudioContext)();
+      const comp = AC.createDynamicsCompressor(); master = AC.createGain(); master.gain.value = 0.55;
+      master.connect(comp).connect(AC.destination);
+      noiseBuf = AC.createBuffer(1, AC.sampleRate * 0.5, AC.sampleRate);
+      const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (AC.state === 'suspended') AC.resume();
+    return AC;
+  }
+  function tone(f, dur, { type = 'sine', vol = .2, to, at = 0, attack = .005 } = {}) {
+    const a = ctx(), t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(master); o.start(t); o.stop(t + dur + .05);
+  }
+  function noise(dur, { vol = .2, freq = 3000, q = 1, type = 'bandpass', to, at = 0 } = {}) {
+    const a = ctx(), t = a.currentTime + at, src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    src.buffer = noiseBuf; f.type = type; f.frequency.setValueAtTime(freq, t); if (to) f.frequency.exponentialRampToValueAtTime(to, t + dur); f.Q.value = q;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f).connect(g).connect(master); src.start(t, Math.random() * .3); src.stop(t + dur + .02);
+  }
+  const NOTES = { C5: 523.3, E5: 659.3, G5: 784, C6: 1046.5, E6: 1318.5, G6: 1568, A5: 880, D6: 1174.7 };
+  const SFX = {
+    key: () => { noise(.035, { vol: .5, freq: 2600 + Math.random() * 2200, q: 3 }); tone(110 + Math.random() * 30, .04, { vol: .12 }); },
+    hover: () => tone(1500 + Math.random() * 300, .045, { type: 'sine', vol: .05 }),
+    click: () => { tone(880, .07, { type: 'triangle', vol: .18 }); tone(1320, .09, { type: 'triangle', vol: .12, at: .05 }); },
+    cmd: () => { tone(600, .1, { type: 'square', vol: .07, to: 1200 }); noise(.05, { vol: .12, freq: 6000 }); },
+    err: () => { tone(220, .18, { type: 'sawtooth', vol: .16, to: 110 }); tone(207, .26, { type: 'sawtooth', vol: .12, to: 90, at: .12 }); },
+    chirp: () => { for (let i = 0; i < 4; i++) tone(900 + Math.random() * 1800, .03, { type: 'square', vol: .05, at: i * .035 }); },
+    granted: () => { [440, 554.4, 659.3, 880].forEach((f, i) => tone(f, 1.1, { type: 'triangle', vol: .12, at: i * .07, attack: .08 })); noise(.6, { vol: .08, type: 'lowpass', freq: 400, to: 4000 }); },
+    whoosh: () => noise(.45, { vol: .1, type: 'bandpass', freq: 300, to: 2400, q: .7 }),
+    win: () => ['C5', 'E5', 'G5', 'C6'].forEach((n, i) => tone(NOTES[n], .14, { type: 'square', vol: .09, at: i * .085 })),
+    fanfare: () => [['C5', 0], ['E5', .12], ['G5', .24], ['C6', .36], ['G5', .54], ['C6', .66], ['E6', .78], ['G6', .9]]
+      .forEach(([n, t], i) => tone(NOTES[n], i === 7 ? .7 : .14, { type: 'square', vol: .1, at: t })),
+    alarm: () => { for (let i = 0; i < 4; i++) { tone(700, .22, { type: 'sawtooth', vol: .1, to: 1100, at: i * .45 }); tone(1100, .22, { type: 'sawtooth', vol: .1, to: 700, at: i * .45 + .22 }); } },
+    ping: () => { tone(1250, 1.6, { type: 'sine', vol: .06 }); tone(1250, 1.2, { type: 'sine', vol: .025, at: .35 }); },
+  };
+  window.sfx = k => { if (!soundOn || !SFX[k]) return; try { SFX[k](); } catch (_) {} };
+
+  function ambientStart() {
+    if (amb || !soundOn) return;
     try {
-      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-      const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
-      o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
-      g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + 0.02);
+      const a = ctx(), g = a.createGain(), lp = a.createBiquadFilter(), lfo = a.createOscillator(), lg = a.createGain();
+      lp.type = 'lowpass'; lp.frequency.value = 260; g.gain.value = 0; g.gain.linearRampToValueAtTime(.06, a.currentTime + 2.5);
+      const o1 = a.createOscillator(), o2 = a.createOscillator(); o1.type = 'sawtooth'; o2.type = 'sawtooth'; o1.frequency.value = 55; o2.frequency.value = 55.6;
+      lfo.frequency.value = .08; lg.gain.value = 120; lfo.connect(lg).connect(lp.frequency);
+      o1.connect(lp); o2.connect(lp); lp.connect(g).connect(master); o1.start(); o2.start(); lfo.start();
+      amb = { g, nodes: [o1, o2, lfo] };
+      const loop = () => { sfx('ping'); pingTimer = setTimeout(loop, 8000 + Math.random() * 6000); }; pingTimer = setTimeout(loop, 3000);
     } catch (_) {}
   }
-  window.sfx = kind => ({
-    key: () => tone(1800 + Math.random() * 600, 0.025, 'square', 0.012),
-    cmd: () => tone(660, 0.08, 'triangle', 0.04, 990),
-    win: () => { tone(523, 0.12, 'triangle', 0.06); setTimeout(() => tone(659, 0.12, 'triangle', 0.06), 110); setTimeout(() => tone(1047, 0.3, 'triangle', 0.06), 220); },
-    err: () => tone(160, 0.22, 'sawtooth', 0.04, 90),
-    boot: () => tone(220, 0.5, 'sine', 0.04, 880),
-  }[kind] || (() => {}))();
-  paint();
-  btn.addEventListener('click', () => { soundOn = !soundOn; store.local('techcrit_sound', soundOn ? 'on' : 'off'); paint(); sfx('cmd'); });
+  function ambientStop() {
+    clearTimeout(pingTimer); if (!amb) return;
+    const a = ctx(), { g, nodes } = amb; g.gain.cancelScheduledValues(a.currentTime); g.gain.setValueAtTime(g.gain.value, a.currentTime);
+    g.gain.linearRampToValueAtTime(0, a.currentTime + .6); setTimeout(() => nodes.forEach(n => { try { n.stop(); } catch (_) {} }), 700); amb = null;
+  }
+  document.addEventListener('visibilitychange', () => { if (!AC) return; document.hidden ? AC.suspend() : (soundOn && AC.resume()); });
 
-  // ---- capture glitch ----
+  // toggle button
+  const btn = document.getElementById('sound');
+  const paint = () => { btn.classList.toggle('on', soundOn); btn.setAttribute('aria-pressed', soundOn);
+    btn.firstChild.nodeValue = soundOn ? '🔊' : '🔇'; btn.querySelector('.tip').textContent = soundOn ? 'sound on' : 'turn on sound'; };
+  const setSound = on => { soundOn = on; ls.set('techcrit_sound', on ? 'on' : 'off'); paint(); if (on) { ctx(); sfx('click'); ambientStart(); } else ambientStop(); };
+  paint();
+  btn.addEventListener('click', () => setSound(!soundOn));
+  const booting = !RM && !ss.get('techcrit_booted');
+  if (!soundOn) { setTimeout(() => { if (!soundOn) btn.classList.add('nudge'); }, booting ? 6000 : 1500); setTimeout(() => btn.classList.remove('nudge'), booting ? 10000 : 5500); }
+  // returning visitor with sound on: start on first interaction (browsers require a gesture)
+  const unlock = () => { if (soundOn) { ctx(); ambientStart(); } removeEventListener('pointerdown', unlock); removeEventListener('keydown', unlock); };
+  addEventListener('pointerdown', unlock); addEventListener('keydown', unlock);
+
+  // hover + click sounds on interactive things
+  const HOV = '.btn-primary,.btn-secondary,.cat-cell,.term-chips button,.nl-btn,.footer-links a,a[href$=".html"],#sound,.boot-choice button';
+  let lastHover = null;
+  document.addEventListener('pointerover', e => { const el = e.target.closest(HOV); if (el && el !== lastHover) { lastHover = el; sfx('hover'); } if (!el) lastHover = null; });
+  document.addEventListener('click', e => { if (e.target.closest('.cat-cell,.term-chips button,.btn-secondary,.btn-primary')) sfx('click'); });
+
+  // ---------- capture effects ----------
   window.captureFx = ok => {
-    sfx(ok ? 'win' : 'err'); if (!ok || RM) return;
+    if (!ok) { sfx('err'); return; }
+    let n = 0; try { n = (JSON.parse(localStorage.getItem('techcrit_ctf')) || []).length; } catch (_) {}
+    sfx(n >= 5 ? 'fanfare' : 'win'); if (RM) return;
     document.body.classList.remove('captured'); void document.body.offsetWidth; document.body.classList.add('captured');
     setTimeout(() => document.body.classList.remove('captured'), 800);
   };
   const tin = document.getElementById('term-in');
-  if (tin) tin.addEventListener('input', () => sfx('key'));
+  if (tin) tin.addEventListener('keydown', e => { if (e.key.length === 1 || e.key === 'Backspace') sfx('key'); });
 
-  // ---- boot sequence (once per visit) ----
+  // ---------- boot sequence with sound choice ----------
   const boot = document.getElementById('boot');
-  if (RM || store.get('techcrit_booted')) { boot.remove(); }
+  if (RM || ss.get('techcrit_booted')) { boot.remove(); }
   else {
-    store.sess('techcrit_booted', '1');
-    const log = document.getElementById('boot-log');
+    ss.set('techcrit_booted', '1');
+    const log = document.getElementById('boot-log'), choice = document.getElementById('boot-choice');
     const lines = [['[ OK ]', 'mounting /techcrit/field_notes'], ['[ OK ]', 'loading threat feed · 8 reports'], ['[ .. ]', 'scanning visitor fingerprint'], ['[ OK ]', 'identity: curious human'], ['[WARN]', '5 flags detected on this host']];
-    let i = 0, done = false;
-    const end = () => { if (done) return; done = true; boot.classList.add('gone'); setTimeout(() => boot.remove(), 700);
-      removeEventListener('keydown', end); };
-    boot.addEventListener('click', end); addEventListener('keydown', end);
-    const next = () => {
-      if (done) return;
-      if (i < lines.length) {
-        const [tag, txt] = lines[i++];
-        log.insertAdjacentHTML('beforeend', `<div><span class="${tag.includes('WARN') ? 'warn' : 'ok'}">${tag}</span> ${txt}</div>`);
-        setTimeout(next, 260);
-      } else { document.getElementById('boot-granted').classList.add('on'); sfx('boot'); setTimeout(end, 900); }
+    let i = 0, stage = 'log', closed = false;
+    const close = () => { if (closed) return; closed = true; boot.classList.add('gone'); setTimeout(() => boot.remove(), 700); };
+    const showChoice = () => {
+      if (stage !== 'log') return; stage = 'choice';
+      while (i < lines.length) addLine(lines[i++]);
+      document.getElementById('boot-granted').classList.add('on'); choice.classList.add('on');
+      document.querySelector('#boot .boot-skip').textContent = 'enter = with sound · esc = silent';
+      document.getElementById('enter-sound').focus({ preventScroll: true });
     };
+    const addLine = ([tag, txt]) => log.insertAdjacentHTML('beforeend', `<div><span class="${tag.includes('WARN') ? 'warn' : 'ok'}">${tag}</span> ${txt}</div>`);
+    const next = () => { if (stage !== 'log') return; if (i < lines.length) { addLine(lines[i++]); setTimeout(next, 260); } else showChoice(); };
     setTimeout(next, 350);
+    document.getElementById('enter-sound').addEventListener('click', e => { e.stopPropagation(); setSound(true); SFX.granted(); close(); });
+    document.getElementById('enter-silent').addEventListener('click', e => { e.stopPropagation(); close(); });
+    boot.addEventListener('click', () => { if (stage === 'log') showChoice(); });
+    addEventListener('keydown', function k(e) {
+      if (closed) { removeEventListener('keydown', k); return; }
+      if (stage === 'log') { showChoice(); return; }
+      if (e.key === 'Escape') close();
+    });
   }
 
-  // ---- cursor glow ----
+  // ---------- cursor glow ----------
   const glow = document.getElementById('glow');
   if (!RM && matchMedia('(hover:hover)').matches) {
     let x = -999, y = -999, gx = x, gy = y, raf = 0;
     addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(step); }, { passive: true });
-    function step() { gx += (x - gx) * 0.18; gy += (y - gy) * 0.18; glow.style.transform = `translate3d(${gx}px,${gy}px,0)`;
-      raf = Math.abs(x - gx) + Math.abs(y - gy) > 0.5 ? requestAnimationFrame(step) : 0; }
+    function step() { gx += (x - gx) * .18; gy += (y - gy) * .18; glow.style.transform = `translate3d(${gx}px,${gy}px,0)`;
+      raf = Math.abs(x - gx) + Math.abs(y - gy) > .5 ? requestAnimationFrame(step) : 0; }
   } else if (glow) glow.remove();
 
-  // ---- network canvas in hero ----
+  // ---------- network canvas in hero ----------
   const hero = document.querySelector('.hero');
   if (hero && !RM) {
     const c = document.createElement('canvas'); c.id = 'net'; hero.prepend(c);
-    const ctx = c.getContext('2d'); let W, H, dpr, nodes = [], mouse = { x: -1e4, y: -1e4 }, running = true;
-    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const g2 = c.getContext('2d'); let W, H, dpr, nodes = [], mouse = { x: -1e4, y: -1e4 }, running = true;
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight; c.width = W * dpr; c.height = H * dpr; g2.setTransform(dpr, 0, 0, dpr, 0, 0);
       const n = Math.round(Math.min(70, W * H / 16000));
       nodes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, g: Math.random() < .14 })); };
     size(); addEventListener('resize', size);
@@ -945,33 +1034,52 @@ window.hire = () => { console.log('%cSruthi Sivaraman — AI Security Intern\nDe
     document.addEventListener('visibilitychange', () => { if (!document.hidden && running) requestAnimationFrame(draw); });
     function draw() {
       if (!running || document.hidden) return;
-      ctx.clearRect(0, 0, W, H);
+      const red = document.body.classList.contains('redteam');
+      g2.clearRect(0, 0, W, H);
       for (const n of nodes) {
-        n.x += n.vx; n.y += n.vy;
+        n.x += n.vx * (red ? 3 : 1); n.y += n.vy * (red ? 3 : 1);
         if (n.x < 0 || n.x > W) n.vx *= -1; if (n.y < 0 || n.y > H) n.vy *= -1;
         const dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
         if (dm < 160) { n.x += (n.x - mouse.x) / dm * .35; n.y += (n.y - mouse.y) / dm * .35; }
       }
       for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
         const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < 130) { ctx.strokeStyle = `rgba(191,44,44,${(1 - d / 130) * .22})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+        if (d < 130) { g2.strokeStyle = `rgba(${red ? '255,40,40' : '191,44,44'},${(1 - d / 130) * (red ? .4 : .22)})`; g2.lineWidth = 1; g2.beginPath(); g2.moveTo(a.x, a.y); g2.lineTo(b.x, b.y); g2.stroke(); }
       }
       for (const n of nodes) {
         const near = Math.hypot(n.x - mouse.x, n.y - mouse.y) < 160;
-        ctx.fillStyle = n.g ? 'rgba(0,255,136,.75)' : `rgba(191,44,44,${near ? .9 : .55})`;
-        ctx.beginPath(); ctx.arc(n.x, n.y, n.g ? 1.8 : 1.4, 0, 7); ctx.fill();
+        g2.fillStyle = n.g && !red ? 'rgba(0,255,136,.75)' : `rgba(${red ? '255,60,60' : '191,44,44'},${near ? .9 : .55})`;
+        g2.beginPath(); g2.arc(n.x, n.y, n.g ? 1.8 : 1.4, 0, 7); g2.fill();
       }
       requestAnimationFrame(draw);
     }
     requestAnimationFrame(draw);
   }
 
-  // ---- scroll reveal ----
+  // ---------- scroll reveal (with whoosh) ----------
   const targets = document.querySelectorAll('.section, .categories, .terminal-section, .newsletter-section, .site-footer');
   if (!RM && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); sfx('whoosh'); io.unobserve(e.target); } }), { threshold: .08 });
     targets.forEach(t => { t.classList.add('reveal'); io.observe(t); });
   }
+
+  // ---------- Konami code → RED TEAM MODE ----------
+  const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  let kp = 0;
+  addEventListener('keydown', e => {
+    if (e.target && e.target.id === 'term-in') return;
+    kp = (e.key.toLowerCase() === KONAMI[kp].toLowerCase()) ? kp + 1 : (e.key === 'ArrowUp' ? 1 : 0);
+    if (kp === KONAMI.length) { kp = 0; window.redTeam(); }
+  });
+  window.redTeam = () => {
+    const on = document.body.classList.toggle('redteam'); const b = document.getElementById('rt-banner');
+    b.textContent = on ? '⚠ RED TEAM MODE ENGAGED' : '✓ BLUE TEAM RESTORED'; b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 2600);
+    if (on) sfx('alarm'); else sfx('granted');
+    const o = document.getElementById('term-out');
+    if (o) o.insertAdjacentHTML('beforeend', `<div class="t-line"><span class="t-out ${on ? 'red' : 'green'}">${on ? '⚠ red team mode engaged. you found the Konami code.' : 'blue team restored.'}</span></div><div class="t-blank"></div>`);
+    return on ? 'red team mode: ON' : 'red team mode: OFF';
+  };
+  console.log('%cpsst… gamers know the code: ↑ ↑ ↓ ↓ ← → ← → B A', 'color:#ff4040;font-family:monospace');
 })();
 
 const scrollBtn = document.getElementById('scroll-top');
