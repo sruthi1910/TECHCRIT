@@ -6,7 +6,21 @@
   <atom:link href="https://sruthi1910.github.io/TECHCRIT/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Cybersecurity field notes by Sruthi Sivaraman: breach breakdowns, threat hunting and detection engineering.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 24 Sep 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 18:00:00 +0000</lastBuildDate>
+  <item>
+    <title>What Could Have Caused the 1Password Breach?</title>
+    <link>https://sruthi1910.github.io/TECHCRIT/1password-rca.html</link>
+    <guid>https://sruthi1910.github.io/TECHCRIT/1password-rca.html</guid>
+    <pubDate>Fri, 11 Dec 2026 18:00:00 +0000</pubDate>
+    <description>Three open questions, six possible paths, and a root cause analysis of my own lab replay of the attack.</description>
+  </item>
+  <item>
+    <title>One GitHub Account. One Backend. Thirty-One Seconds.</title>
+    <link>https://sruthi1910.github.io/TECHCRIT/1password-github.html</link>
+    <guid>https://sruthi1910.github.io/TECHCRIT/1password-github.html</guid>
+    <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
+    <description>How one employee GitHub account reached 1Password's backend, why the vaults held, and what a lab replay of the attack showed in the logs.</description>
+  </item>
   <item>
     <title>The TV Was Talking Behind My Back</title>
     <link>https://sruthi1910.github.io/TECHCRIT/lg-tv.html</link>
