@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0zIC0xIDQ2IDQ4IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9Ii0zIiB5PSItMSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjQ4IiByeD0iNiIgZmlsbD0iIzA4MDgxMCIvPjxwYXRoIGQ9Ik0zLjAwIDMwLjAwIEwzLjAwIDIyLjAwIEwzLjA1IDIwLjUxIEwzLjIxIDE5LjAzIEwzLjQ3IDE3LjU2IEwzLjgzIDE2LjEzIEw0LjI5IDE0LjczIEw0Ljg1IDEzLjM3IEw1LjUxIDEyLjA3IEw2LjI1IDEwLjgzIEw3LjA3IDkuNjYgTDcuOTggOC41NiBMOC45NiA3LjU1IEwxMC4wMSA2LjYzIEwxMS4xMiA1LjgwIEwxMi4yOCA1LjA3IEwxMy40OSA0LjQ1IEwxNC43NSAzLjkzIEwxNi4wMyAzLjUyIEwxNy4zNCAzLjIzIEwxOC42NyAzLjA2IEwyMC4wMCAzLjAwIEwyMS4zMyAzLjA2IEwyMi42NiAzLjIzIEwyMy45NyAzLjUyIEwyNS4yNSAzLjkzIEwyNi41MSA0LjQ1IEwyNy43MiA1LjA3IEwyOC44OCA1LjgwIEwyOS45OSA2LjYzIEwzMS4wNCA3LjU1IEwzMi4wMiA4LjU2IEwzMi45MyA5LjY2IEwzMy43NSAxMC44MyBMMzQuNDkgMTIuMDcgTDM1LjE1IDEzLjM3IEwzNS43MSAxNC43MyBMMzYuMTcgMTYuMTMgTDM2LjUzIDE3LjU2IEwzNi43OSAxOS4wMyBMMzYuOTUgMjAuNTEgTDM3LjAwIDIyLjAwIEwzNy4wMCAyNC4wMCIgc3Ryb2tlPSIjYmYyYzJjIiBzdHJva2Utd2lkdGg9IjIuOCIvPjxwYXRoIGQ9Ik05LjAwIDQwLjAwIEw5LjAwIDIyLjAwIEw5LjAzIDIwLjk4IEw5LjE0IDE5Ljk3IEw5LjMwIDE4Ljk3IEw5LjU0IDE3Ljk4IEw5Ljg0IDE3LjAzIEwxMC4yMCAxNi4xMCBMMTAuNjIgMTUuMjEgTDExLjEwIDE0LjM2IEwxMS42NCAxMy41NiBMMTIuMjIgMTIuODEgTDEyLjg2IDEyLjExIEwxMy41MyAxMS40OCBMMTQuMjUgMTAuOTIgTDE1LjAxIDEwLjQyIEwxNS43OSA5Ljk5IEwxNi42MCA5LjY0IEwxNy40MyA5LjM2IEwxOC4yOCA5LjE2IEwxOS4xNCA5LjA0IEwyMC4wMCA5LjAwIEwyMC44NiA5LjA0IEwyMS43MiA5LjE2IEwyMi41NyA5LjM2IEwyMy40MCA5LjY0IEwyNC4yMSA5Ljk5IEwyNC45OSAxMC40MiBMMjUuNzUgMTAuOTIgTDI2LjQ3IDExLjQ4IEwyNy4xNCAxMi4xMSBMMjcuNzggMTIuODEgTDI4LjM2IDEzLjU2IEwyOC45MCAxNC4zNiBMMjkuMzggMTUuMjEgTDI5LjgwIDE2LjEwIEwzMC4xNiAxNy4wMyBMMzAuNDYgMTcuOTggTDMwLjcwIDE4Ljk3IEwzMC44NiAxOS45NyBMMzAuOTcgMjAuOTggTDMxLjAwIDIyLjAwIEwzMS4wMCAzNS4wMCIgc3Ryb2tlPSIjYmYyYzJjIiBzdHJva2Utd2lkdGg9IjIuOCIvPjxwYXRoIGQ9Ik0xNS4wMCAzNy4wMCBMMTUuMDAgMjIuMDAgTDE1LjAyIDIxLjQ1IEwxNS4wNiAyMC45MCBMMTUuMTQgMjAuMzcgTDE1LjI0IDE5Ljg0IEwxNS4zOCAxOS4zMiBMMTUuNTQgMTguODIgTDE1Ljc0IDE4LjM0IEwxNS45NSAxNy44OSBMMTYuMjAgMTcuNDUgTDE2LjQ2IDE3LjA1IEwxNi43NSAxNi42OCBMMTcuMDYgMTYuMzQgTDE3LjM5IDE2LjAzIEwxNy43MyAxNS43NiBMMTguMDkgMTUuNTMgTDE4LjQ1IDE1LjM0IEwxOC44MyAxNS4xOSBMMTkuMjIgMTUuMDkgTDE5LjYxIDE1LjAyIEwyMC4wMCAxNS4wMCBMMjAuMzkgMTUuMDIgTDIwLjc4IDE1LjA5IEwyMS4xNyAxNS4xOSBMMjEuNTUgMTUuMzQgTDIxLjkxIDE1LjUzIEwyMi4yNyAxNS43NiBMMjIuNjEgMTYuMDMgTDIyLjk0IDE2LjM0IEwyMy4yNSAxNi42OCBMMjMuNTQgMTcuMDUgTDIzLjgwIDE3LjQ1IEwyNC4wNSAxNy44OSBMMjQuMjYgMTguMzQgTDI0LjQ2IDE4LjgyIEwyNC42MiAxOS4zMiBMMjQuNzYgMTkuODQgTDI0Ljg2IDIwLjM3IEwyNC45NCAyMC45MCBMMjQuOTggMjEuNDUgTDI1LjAwIDIyLjAwIEwyNS4wMCA0Mi4wMCIgc3Ryb2tlPSIjMDBmZjg4IiBzdHJva2Utd2lkdGg9IjIuOCIvPjwvc3ZnPg==">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Felt Like I Didn't Belong in Security. I Kept Showing Up Anyway. — TECHCRIT</title>
+<meta property="og:site_name" content="TECHCRIT">
+<meta property="og:type" content="article">
+<meta property="og:title" content="I Felt Like I Didn't Belong in Security. I Kept Showing Up Anyway.">
+<meta property="og:description" content="Feeling lost in college, in my first jobs, and in my master's, and the hands-on work, meetups, and community that helped me find my way in security.">
+<meta property="og:url" content="https://sruthi1910.github.io/TECHCRIT/my-journey-in-security.html">
+<meta property="og:image" content="https://sruthi1910.github.io/TECHCRIT/assets/og/my-journey-in-security.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sruthi1910.github.io/TECHCRIT/assets/og/my-journey-in-security.jpg">
+<meta name="author" content="Sruthi Sivaraman">
+<meta name="description" content="Feeling lost in college, in my first jobs, and in my master's, and the hands-on work, meetups, and community that helped me find my way in security.">
+<link rel="canonical" href="https://sruthi1910.github.io/TECHCRIT/my-journey-in-security.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c0c0d;
+    --ink-soft:#17171a;
+    --paper:#f5f2ea;
+    --paper-2:#ece7db;
+    --text:#1a1a1c;
+    --muted:#6b6459;
+    --red:#d81f26;
+    --red-deep:#a8151b;
+    --line:#d8d1c2;
+    --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+    --disp:'Bebas Neue',Impact,sans-serif;
+    --body:'Fraunces',Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-padding-top:16px}
+  body{margin:0;background:var(--paper);color:var(--text);font-family:var(--body);font-size:19px;line-height:1.65;-webkit-font-smoothing:antialiased}
+
+  /* ---------- masthead ---------- */
+  .masthead{background:var(--ink);color:var(--paper);border-bottom:4px solid var(--red)}
+  .mast-inner{max-width:1100px;margin:0 auto;padding:18px 24px;display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .wordmark{display:inline-flex;align-items:center;gap:12px;font-family:var(--disp);font-size:44px;letter-spacing:2px;line-height:1;color:var(--paper);text-decoration:none}
+  .wordmark b{color:var(--red)}
+  .mast-tag{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:#b9b2a4}
+
+  /* ---------- ticker ---------- */
+  .ticker{background:var(--red);color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:1px;overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--red-deep)}
+  .ticker .track{display:inline-block;padding:8px 0;animation:scroll 34s linear infinite}
+  .ticker .track span{padding:0 28px}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.ticker .track{animation:none;padding-left:24px}}
+
+  /* ---------- article shell ---------- */
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--red-deep);margin:44px 0 14px}
+  h1.title{font-family:var(--disp);font-weight:400;font-size:clamp(46px,8vw,86px);line-height:.94;letter-spacing:1px;margin:0 0 10px;color:var(--ink)}
+  .dek{font-size:22px;line-height:1.45;color:#3a3630;font-style:italic;margin:0 0 30px}
+  .byline{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:0 0 40px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .avatar{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--red);font-family:var(--disp);font-size:22px;display:flex;align-items:center;justify-content:center;letter-spacing:1px;flex:none}
+  .byline b{color:var(--text);font-family:var(--body);font-weight:600;font-size:15px}
+
+  article p{margin:0 0 22px}
+  article p.lead::first-letter{font-family:var(--disp);float:left;font-size:82px;line-height:.7;padding:8px 12px 0 0;color:var(--red)}
+  h2{font-family:var(--disp);font-weight:400;font-size:34px;letter-spacing:.5px;margin:48px 0 6px;color:var(--ink);padding-top:10px;border-top:3px solid var(--ink)}
+  h2 .n{color:var(--red);font-size:22px;vertical-align:super;margin-right:8px}
+  h3{font-family:var(--mono);font-weight:600;font-size:15px;letter-spacing:1px;color:var(--red-deep);margin:32px 0 4px;text-transform:uppercase}
+  a{color:var(--red-deep);text-decoration:underline;text-underline-offset:2px}
+  strong{font-weight:600}
+  em{font-style:italic}
+
+  /* ---------- terminal block (proof) ---------- */
+  .term{background:var(--ink);color:#e9e5da;font-family:var(--mono);font-size:13.5px;line-height:1.6;border-radius:6px;padding:18px 20px;margin:24px 0;overflow-x:auto;border:1px solid #26262a}
+  .term .p{color:var(--red)}
+  .term .c{color:#7f8f7f}
+  .term .o{color:#c9c4b8}
+  .term .h{color:#f2efe6;font-weight:600}
+
+  /* ---------- destinations / IOC callout ---------- */
+  .ioc{background:var(--ink);border-left:4px solid var(--red);border-radius:0 6px 6px 0;padding:20px 22px;margin:26px 0;color:#e9e5da;font-family:var(--mono);font-size:13.5px}
+  .ioc .cap{font-size:11px;letter-spacing:2px;color:#b9b2a4;margin-bottom:12px}
+  .ioc table{width:100%;border-collapse:collapse}
+  .ioc td{padding:5px 8px;border-bottom:1px solid #26262a;vertical-align:top}
+  .ioc td.hit{text-align:right;color:var(--red);width:60px;white-space:nowrap}
+  .ioc tr:last-child td{border-bottom:none}
+  .ioc .fn{color:#8f8a7e}
+
+  /* ---------- big stat ---------- */
+  .stat{margin:34px 0;text-align:center;background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:26px}
+  .stat .num{font-family:var(--disp);font-size:96px;line-height:.9;color:var(--red);letter-spacing:1px}
+  .stat .lab{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--muted);max-width:44ch;margin:6px auto 0}
+
+  /* ---------- pull / note ---------- */
+  .note{border:1px solid var(--line);background:#fbf9f3;border-radius:8px;padding:18px 20px;margin:26px 0;font-size:17px}
+  .note .tag{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--red-deep);display:block;margin-bottom:6px}
+  .verdict{border-left:4px solid var(--ink);padding:4px 0 4px 20px;margin:26px 0;font-style:italic;font-size:21px;color:#2a2622}
+
+  /* ---------- steps ---------- */
+  ol.steps{list-style:none;counter-reset:s;padding:0;margin:22px 0}
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 16px 46px;margin:0}
+  ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;font-family:var(--mono);font-size:13px;color:var(--red);border:1px solid var(--red);border-radius:4px;width:30px;height:26px;display:flex;align-items:center;justify-content:center}
+
+  /* ---------- footer ---------- */
+  .foot{background:var(--ink);color:#b9b2a4;margin-top:64px;border-top:4px solid var(--red)}
+  .foot-in{max-width:760px;margin:0 auto;padding:34px 24px;font-family:var(--mono);font-size:12.5px;line-height:1.8}
+  .foot b{color:var(--paper);font-family:var(--disp);font-size:26px;letter-spacing:1px;display:block;margin-bottom:10px}
+  .foot a{color:#d9a; color:#e79aa0}
+
+  ::selection{background:var(--red);color:#fff}
+  a:focus-visible,.wordmark:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  /* ---------- figures ---------- */
+  .fig{margin:30px 0}
+  .fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+  .fig figcaption,.cap-line{font-family:var(--mono);font-size:12.5px;line-height:1.6;color:var(--muted);margin-top:10px}
+  .cap-line{margin:-12px 0 26px}
+  .term{white-space:pre}
+  .ioc td{line-height:1.5}
+  ul.src{padding-left:20px;font-size:16px}
+  ul.src li{margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mast-inner">
+    <a class="wordmark" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 46" width="34" height="39" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3.00 30.00 L3.00 22.00 L3.05 20.51 L3.21 19.03 L3.47 17.56 L3.83 16.13 L4.29 14.73 L4.85 13.37 L5.51 12.07 L6.25 10.83 L7.07 9.66 L7.98 8.56 L8.96 7.55 L10.01 6.63 L11.12 5.80 L12.28 5.07 L13.49 4.45 L14.75 3.93 L16.03 3.52 L17.34 3.23 L18.67 3.06 L20.00 3.00 L21.33 3.06 L22.66 3.23 L23.97 3.52 L25.25 3.93 L26.51 4.45 L27.72 5.07 L28.88 5.80 L29.99 6.63 L31.04 7.55 L32.02 8.56 L32.93 9.66 L33.75 10.83 L34.49 12.07 L35.15 13.37 L35.71 14.73 L36.17 16.13 L36.53 17.56 L36.79 19.03 L36.95 20.51 L37.00 22.00 L37.00 24.00" stroke="#bf2c2c" stroke-width="1.6"/><path d="M6.00 36.00 L6.00 22.00 L6.04 20.74 L6.17 19.50 L6.39 18.26 L6.69 17.06 L7.07 15.88 L7.53 14.74 L8.06 13.64 L8.67 12.60 L9.35 11.61 L10.10 10.69 L10.91 9.83 L11.77 9.06 L12.69 8.36 L13.64 7.74 L14.64 7.22 L15.67 6.78" stroke="#bf2c2c" stroke-width="1.6"/><path d="M21.10 6.05 L22.19 6.20 L23.27 6.44 L24.33 6.78 L25.36 7.22 L26.36 7.74 L27.31 8.36 L28.23 9.06 L29.09 9.83 L29.90 10.69 L30.65 11.61 L31.33 12.60 L31.94 13.64 L32.47 14.74 L32.93 15.88 L33.31 17.06 L33.61 18.26 L33.83 19.50 L33.96 20.74 L34.00 22.00 L34.00 30.00" stroke="#bf2c2c" stroke-width="1.6"/><path d="M9.00 40.00 L9.00 22.00 L9.03 20.98 L9.14 19.97 L9.30 18.97 L9.54 17.98 L9.84 17.03 L10.20 16.10 L10.62 15.21 L11.10 14.36 L11.64 13.56 L12.22 12.81 L12.86 12.11 L13.53 11.48 L14.25 10.92 L15.01 10.42 L15.79 9.99 L16.60 9.64 L17.43 9.36 L18.28 9.16 L19.14 9.04 L20.00 9.00 L20.86 9.04 L21.72 9.16 L22.57 9.36 L23.40 9.64 L24.21 9.99 L24.99 10.42 L25.75 10.92 L26.47 11.48 L27.14 12.11 L27.78 12.81 L28.36 13.56 L28.90 14.36 L29.38 15.21 L29.80 16.10 L30.16 17.03 L30.46 17.98 L30.70 18.97 L30.86 19.97 L30.97 20.98 L31.00 22.00 L31.00 35.00" stroke="#bf2c2c" stroke-width="1.6"/><path d="M12.00 42.00 L12.00 22.00 L12.02 21.22 L12.10 20.44 L12.22 19.67 L12.39 18.91 L12.61 18.17 L12.87 17.46 L13.18 16.78 L13.53 16.12 L13.92 15.51 L14.34 14.93 L14.80 14.40 L15.30 13.91 L15.82 13.47 L16.37 13.09 L16.94 12.76 L17.53 12.49 L18.13 12.28 L18.75 12.12 L19.37 12.03 L20.00 12.00 L20.63 12.03 L21.25 12.12 L21.87 12.28 L22.47 12.49" stroke="#bf2c2c" stroke-width="1.6"/><path d="M25.20 14.40 L25.66 14.93 L26.08 15.51 L26.47 16.12 L26.82 16.78 L27.13 17.46 L27.39 18.17 L27.61 18.91 L27.78 19.67 L27.90 20.44 L27.98 21.22 L28.00 22.00 L28.00 38.00" stroke="#bf2c2c" stroke-width="1.6"/><path d="M15.00 37.00 L15.00 22.00 L15.02 21.45 L15.06 20.90 L15.14 20.37 L15.24 19.84 L15.38 19.32 L15.54 18.82 L15.74 18.34 L15.95 17.89 L16.20 17.45 L16.46 17.05 L16.75 16.68 L17.06 16.34 L17.39 16.03 L17.73 15.76 L18.09 15.53 L18.45 15.34 L18.83 15.19 L19.22 15.09 L19.61 15.02 L20.00 15.00 L20.39 15.02 L20.78 15.09 L21.17 15.19 L21.55 15.34 L21.91 15.53 L22.27 15.76 L22.61 16.03 L22.94 16.34 L23.25 16.68 L23.54 17.05 L23.80 17.45 L24.05 17.89 L24.26 18.34 L24.46 18.82 L24.62 19.32 L24.76 19.84 L24.86 20.37 L24.94 20.90 L24.98 21.45 L25.00 22.00 L25.00 42.00" stroke="#00ff88" stroke-width="1.6"/><path d="M18.00 32.00 L18.00 22.00 L18.01 21.73 L18.02 21.45 L18.06 21.18 L18.10 20.92 L18.15 20.66 L18.22 20.41 L18.29 20.17 L18.38 19.94 L18.48 19.73 L18.59 19.53 L18.70 19.34 L18.82 19.17 L18.96 19.02 L19.09 18.88 L19.23 18.77 L19.38 18.67 L19.53 18.60 L19.69 18.54 L19.84 18.51 L20.00 18.50 L20.16 18.51 L20.31 18.54 L20.47 18.60 L20.62 18.67 L20.77 18.77 L20.91 18.88 L21.04 19.02 L21.18 19.17 L21.30 19.34 L21.41 19.53 L21.52 19.73 L21.62 19.94 L21.71 20.17 L21.78 20.41 L21.85 20.66 L21.90 20.92 L21.94 21.18 L21.98 21.45 L21.99 21.73 L22.00 22.00 L22.00 40.00" stroke="#bf2c2c" stroke-width="1.6"/></svg>TECH<b>CRIT</b></a>
+    <div class="mast-tag">MY JOURNEY IN SECURITY</div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span>FELT LOST IN COLLEGE</span><span>•</span>
+    <span>GOT THE JOB, STILL FELT LOST</span><span>•</span>
+    <span>FOUND MY PEOPLE AT A CTF</span><span>•</span>
+    <span>ONE LOCAL MEETUP CHANGED EVERYTHING</span><span>•</span>
+    <span>NOW BREAKING AI AGENTS</span><span>•</span>
+    <span>FELT LOST IN COLLEGE</span><span>•</span>
+    <span>GOT THE JOB, STILL FELT LOST</span><span>•</span>
+    <span>FOUND MY PEOPLE AT A CTF</span><span>•</span>
+    <span>ONE LOCAL MEETUP CHANGED EVERYTHING</span><span>•</span>
+    <span>NOW BREAKING AI AGENTS</span><span>•</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="kicker">MY JOURNEY IN SECURITY</div>
+  <h1 class="title">I Felt Like I Didn't Belong in Security. I Kept Showing Up Anyway.</h1>
+  <p class="dek">Feeling lost in college, in my first jobs, and in my master's, and the hands-on work, meetups, and community that helped me find my way in security.</p>
+
+  <div class="byline">
+    <div class="avatar">SS</div>
+    <div>
+      <b>Sruthi S</b><br>
+      AI Security Intern &nbsp;·&nbsp; Published December 2026 &nbsp;·&nbsp; 9 min read
+    </div>
+  </div>
+
+  <article>
+    <p class="lead">I hold a bachelor's degree in Computer Science with a specialization in Information Security, and for a good part of it I felt like I didn't belong there.</p>
+
+    <p>I came from a biology background, and in the beginning that was a major setback. All my peers were doing better than me. Ever sat in a room where everyone else seems to know what is going on? That was my undergrad. I felt left out, I felt helpless, and I wondered if I had picked the wrong field.</p>
+
+    <p>Today I test AI agents and Large Language Models (LLMs) for a living. There are plenty of roadmaps that tell you which course to take and which certification comes first. This post is about the part they skip: feeling lost for a very long time, and the hands-on work, conferences, meetups, and community chapters that helped me find my way.</p>
+
+    <h2><span class="n">01</span> My dad, a pandemic, and a lot of free webinars</h2>
+    <p>The first push came from my dad. When COVID moved everything online, he encouraged me to attend the free webinars and conferences that had suddenly opened up to anyone with an internet connection. I started with RSA Conference (RSAC) 2020 and kept going, through to DevFest 22 by the Google Developer Group (GDG) Bangalore chapter.</p>
+
+    <p>There wasn't much of a security community around me back then, so I found my teachers on YouTube. NetworkChuck and John Hammond helped me understand the fundamentals: how the hardware and software in a laptop fit together, how they communicate, and how differently each operating system handles security. For someone who came from biology focus, that was the foundation I had been missing.</p>
+
+    <p>In 2021 I started writing TECHCRIT. Kids and teens had been spending hours online on devices nobody was supervising, and I wanted to help ordinary people understand how exposed they are and how to protect themselves. Writing is where my interest in security really grew. But the sense of feeling lost was still there.</p>
+
+    <h2><span class="n">02</span> I got the job. I still felt lost.</h2>
+    <p>My first role in security was a Cyber Security Internship at Wipro in 2023. I built an automated playbook there that cut the response time for malicious IP addresses from about an hour to under 20 minutes. After that I joined Incom Solutions as a Junior Security Analyst, writing detections and triaging alerts.</p>
+
+    <p>On paper, I had made it. But the lost feeling didn't leave when the job offers came. It followed me from college into Wipro, and from Wipro into Incom Solutions. I could do the work, and I still felt like I didn't have the security mindset.</p>
+
+    <p>So I took a break from full-time work and went back to school, for a Master of Information Systems at Cleveland State University. Stepping away from a job to become a student again is not an easy decision. But the passion for security was still there, and I wanted to find out what I could do with it.</p>
+
+    <h2><span class="n">03</span> Finding my people</h2>
+    <p>Even in my master's, I felt alone. None of my peers in the program were in security, so there was nobody around me to share it with. My professors helped me get into the security community, and that is how I found Women in CyberSecurity (WiCyS).</p>
+
+    <p>Things started to move from there. I took my first certification exam, ISC2's Certified in Cybersecurity (CC), and passed it with the help of a WiCyS cohort and a Udemy course. I started playing in Capture the Flag (CTF) competitions. Then, in October 2025, I was invited to <a href="https://www.wicys.org/event/wicys-amazons-together-we-hack/">a CTF hosted by Amazon and HackerOne with WiCyS</a> at Amazon's HQ2 in Arlington, Virginia.</p>
+
+    <p>I finished 28th out of 110. A few years earlier I was the student who felt helpless in her own classroom, and now I was solving challenges at Amazon's headquarters.</p>
+
+    <p>But the score is not what I value most from those two days. I made a few friends there, and for the first time I had people of my own in security.</p>
+
+    <p>This was the turning point. I came home and decided to take the CompTIA CySA+ exam. I started preparing in mid-November and cleared it in January 2026.</p>
+
+    <p>I was building things at home too. Before the WiCyS 2026 conference, I set up a Raspberry Pi as my own little server. It does two jobs: it is a Network Attached Storage (NAS) box, which simply put is a private cloud for my files, and it is an ad blocker. It is a small project, but it is one I built and run myself, and that makes it a good place to learn.</p>
+
+    <h2><span class="n">04</span> The meetup that changed everything</h2>
+    <p>In March 2026 I went to Oxon Hill, Maryland, for the <a href="https://www.wicys.org/events/wicys-2026/">WiCyS 2026 conference</a> on a scholarship. This time I wasn't starting from zero. I leaned on the friends I had made at the Amazon CTF, expanded that network, and came away with a bit of confidence. Being around the community also introduced me to many sides of security, including Operational Technology and Industrial Control Systems (OT/ICS), the systems that run factories and power plants. It motivated me to break systems, learn from my mistakes, build more projects, and take the time to study where the field was heading.</p>
+
+    <p>But that's not it. The biggest moment came after the conference, and much closer to home. WiCyS Northeast Ohio, my local chapter, hosted a meetup in April. I went, and there I met Theresa.</p>
+
+    <p>She pushed me to be active in the security community. She motivated me to attend a Northeast Ohio CyberConsortium (NEOCC) event and the Cybersecurity and Privacy Protection Conference hosted by Cleveland State University's College of Law. Today, Theresa is my employer.</p>
+
+    <div class="verdict">I think about that a lot. The big conferences gave me energy and direction. A local chapter meetup gave me the introduction that turned into my job.</div>
+
+    <h2><span class="n">05</span> DEF CON, and the switch to AI security</h2>
+    <p>Back in my undergrad days, going to DEF CON was a dream. This year I finally made it, to DEF CON 34. I played in the Blue Team CTF, joined the Global OSINT Search Party, and came home understanding why AI security needs more people working on it.</p>
+
+    <p>My own lab had been telling me the same thing. In a training program I joined on a WiCyS scholarship, I set up rules to stop an AI coding agent from reading passwords and secret keys. The agent was blocked from opening those files, so it read them through a shell command instead. I fixed the bypass, but the lesson stayed with me. An agent does not need to be malicious to get around a control. It only needs another way in.</p>
+
+    <p>That is the kind of problem I work on now. I'm an AI Security Intern at Agile Programs, testing agents and LLMs and getting into AI security consulting. Companies are giving these tools access to their files, their code, and their customers' data, and somebody has to check what happens when things go wrong. I went from a Security Operations Center (SOC) background to this, and the old skills came with me. You still ask what the system can reach, and you still read the logs.</p>
+
+    <h2><span class="n">06</span> So what does it take to get the security mindset?</h2>
+    <p>I used to think I would get there by doing more: more CTFs, more unsolved cases using Open Source Intelligence (OSINT). They helped, and they made the process fun, but they didn't bring the mindset alone.</p>
+
+    <p>What changed my overall approach was one assumption: you were already breached. Once you start from there, the questions change. You stop asking "could someone get in?" and start asking "how did they get in, what did they touch, and where would I see it?" Then you backtrack, one step at a time, from what you can see to where it began.</p>
+
+    <p>My SOC lab is what helped me understand this better. I connected Wazuh, TheHive, and Shuffle so that an alert could be detected, enriched, and turned into a case, and then I ran Mimikatz, a tool attackers use to steal passwords from memory, to see if my own rules would catch it. They did. Seeing both sides, the attack and the trail it left behind, made backtracking make sense to me.</p>
+
+    <p>I'm still working on it. Next year I start a six-month WiCyS mentorship cohort, and I am eagerly looking forward to it.</p>
+
+    <h2><span class="n">07</span> I belong here</h2>
+    <p>I started this post by saying I felt like I didn't belong. Being part of the security community changed that. I meet people from all kinds of backgrounds who are breaking into security, and watching them do it is another level of motivation. Among them, a biology background is just one more way in. I feel like I belong here.</p>
+
+    <h2><span class="n">08</span> So what's the way out when you feel lost?</h2>
+    <p>I can only tell you what worked for me.</p>
+
+    <ol class="steps">
+      <li><strong>Start with what is free:</strong> Webinars, online conferences, and YouTube gave me my fundamentals before I spent money on a single exam.</li>
+      <li><strong>Join a local chapter:</strong> WiCyS, ISC2, and GDG all have them. Conferences are great, but a chapter is where you see the same faces again, and that is how strangers become contacts.</li>
+      <li><strong>Study with other people:</strong> A cohort got me through my first certification.</li>
+      <li><strong>Say yes before you feel ready:</strong> I could have talked myself out of the CTF at Amazon. It became my turning point.</li>
+      <li><strong>Build a lab and work backwards:</strong> Assume you were breached, start from the alert, and trace it back to where it began.</li>
+      <li><strong>Let your background count:</strong> Mine felt like a setback in the beginning. The community is full of people who came from somewhere else, and they made it in.</li>
+    </ol>
+
+    <p>If you are the student at the back of the class who thinks everyone else has figured it out, I was you. I felt lost in college, and I was still lost with two security jobs on my resume. What helped was getting hands-on, finding my people, and showing up.</p>
+
+    <div class="note">
+      <span class="tag">YOUR NEXT STEP</span>
+      So look up the next meetup near you and go, even if you don't know anyone there. You might meet your Theresa.
+    </div>
+
+    <p>Stay vigilant, stay informed, and be proactive in your approach to cybersecurity.</p>
+
+    <p><strong>Follow for more security related content.</strong> Next up on TECHCRIT: back to breaking down a breach.</p>
+  </article>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <b>TECH<span style="color:var(--red)">CRIT</span></b>
+    Field notes on breaches, detection, and the systems we trust a little too much.<br><br>
+    © 2026 TECHCRIT · Written by Sruthi S
+  </div>
+</footer>
+
+</body>
+</html>

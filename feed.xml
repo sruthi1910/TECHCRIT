@@ -6,7 +6,14 @@
   <atom:link href="https://sruthi1910.github.io/TECHCRIT/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Cybersecurity field notes by Sruthi Sivaraman: breach breakdowns, threat hunting and detection engineering.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 11 Dec 2026 18:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 14:00:00 +0000</lastBuildDate>
+  <item>
+    <title>I Felt Like I Didn't Belong in Security. I Kept Showing Up Anyway.</title>
+    <link>https://sruthi1910.github.io/TECHCRIT/my-journey-in-security.html</link>
+    <guid>https://sruthi1910.github.io/TECHCRIT/my-journey-in-security.html</guid>
+    <pubDate>Wed, 23 Dec 2026 14:00:00 +0000</pubDate>
+    <description>Feeling lost in college, in my first jobs, and in my master's, and the hands-on work, meetups, and community that helped me find my way in security.</description>
+  </item>
   <item>
     <title>What Could Have Caused the 1Password Breach?</title>
     <link>https://sruthi1910.github.io/TECHCRIT/1password-rca.html</link>
